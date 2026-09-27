@@ -3,8 +3,6 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ExternalLink, 
-  Layers, 
-  Sparkles, 
   X, 
   CheckCircle2, 
   ArrowRight,
@@ -54,7 +52,7 @@ export default function Projects() {
     setActiveModalProject(null);
   };
 
-  const cardGlows = ['purple', 'cyan', 'pink', 'emerald'];
+  const cardGlows = ['cyan', 'purple', 'emerald', 'pink'];
 
   return (
     <section id="projects" className="py-24 relative z-10">
@@ -62,13 +60,13 @@ export default function Projects() {
         
         {/* Section Header with Spring Pop-Up */}
         <AnimatedSection direction="pop" className="flex flex-col items-center text-center mb-14">
-          <span className="text-xs uppercase tracking-widest text-purple-400 font-mono mb-2">
-            // Featured Work // Chapter 03
+          <span className="text-xs uppercase tracking-widest text-indigo-400 font-mono mb-2">
+            // Featured Work
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            AI Models, Data Science & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-300">Application Engineering</span>
+            AI Models, Data Science & <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Applied Engineering</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full mb-4"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-4"></div>
           <p className="text-slate-400 max-w-2xl text-sm sm:text-base font-light">
             Multilingual AI mobile applications, small-business marketing assistants, data science pipelines, and cross-platform apps built by Selva Guru Karthikeyan P.
           </p>
@@ -88,8 +86,8 @@ export default function Projects() {
                 onMouseEnter={() => sound.hover()}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-gradient-to-r from-purple-600 to-cyan-600 text-white shadow-lg shadow-purple-600/30 scale-105'
-                    : 'bg-[#121524] text-slate-300 hover:text-white hover:bg-[#1a1e33] border border-purple-900/20'
+                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 scale-105'
+                    : 'bg-[#111628] text-slate-300 hover:text-white hover:bg-[#161d33] border border-slate-800'
                 }`}
               >
                 {cat}
@@ -103,19 +101,19 @@ export default function Projects() {
           {filteredProjects.map((project, idx) => (
             <PopUpCard 
               key={project.id} 
-              index={idx}
+              index={idx} 
               delay={idx * 0.1} 
               glowColor={cardGlows[idx % cardGlows.length]}
               className="h-full"
             >
               <div
-                className="group relative h-full rounded-3xl bg-gradient-to-b from-[#13172e]/95 via-[#0d1022]/95 to-[#080913]/98 border border-white/10 hover:border-cyan-400/50 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.12)] transition-[border-color,box-shadow] duration-300 overflow-hidden flex flex-col justify-between"
+                className="group relative h-full rounded-3xl bg-gradient-to-b from-[#111628]/95 via-[#0e1322]/95 to-[#0b0f19]/98 border border-slate-800/80 hover:border-indigo-500/50 shadow-xl transition-[border-color,box-shadow] duration-300 overflow-hidden flex flex-col justify-between"
               >
                 {/* Top specular glow line */}
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/40 to-transparent pointer-events-none z-10 opacity-70 group-hover:opacity-100 transition-opacity" />
 
                 {/* Corner ambient orb */}
-                <div className="absolute -top-16 -right-16 w-44 h-44 bg-purple-500/10 group-hover:bg-cyan-500/15 rounded-full blur-2xl pointer-events-none transition-all duration-500" />
+                <div className="absolute -top-16 -right-16 w-44 h-44 bg-indigo-500/10 group-hover:bg-sky-500/10 rounded-full blur-2xl pointer-events-none transition-all duration-500" />
 
                 <div>
                   {/* Image & Overlay Header */}
@@ -126,12 +124,12 @@ export default function Projects() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 group-hover:brightness-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0d1022] via-[#0d1022]/50 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0e1322] via-[#0e1322]/50 to-transparent" />
                     
                     {/* Badge */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#0b0e1b]/90 text-cyan-300 border border-cyan-500/40 backdrop-blur-md shadow-lg flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#38bdf8]"></span>
+                      <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-medium bg-[#0b0f19]/90 text-sky-300 border border-sky-500/40 backdrop-blur-md shadow-lg flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shadow-[0_0_8px_#38bdf8]"></span>
                         {project.badge}
                       </span>
                     </div>
@@ -139,84 +137,74 @@ export default function Projects() {
                     {/* Quick Expand Button */}
                     <button
                       onClick={() => handleOpenModal(project)}
-                      className="absolute top-4 right-4 p-2.5 rounded-xl bg-black/60 hover:bg-cyan-500 text-slate-300 hover:text-black backdrop-blur-md transition-all shadow-md cursor-pointer z-10"
-                      title="View Full Architecture"
+                      className="absolute top-4 right-4 z-10 p-2 rounded-xl bg-[#0b0f19]/80 hover:bg-[#161d33] border border-slate-700/60 text-slate-300 hover:text-white backdrop-blur-md transition-colors cursor-pointer"
+                      title="Inspect Architecture"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-6 sm:p-7">
-                    <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
-                      <span className="flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                        {project.category}
-                      </span>
+                  {/* Body Content */}
+                  <div className="p-6 sm:p-7 text-left">
+                    <div className="text-xs font-mono text-indigo-400 mb-2 font-medium">
+                      {project.category}
                     </div>
 
-                    <h3 className="text-xl font-bold text-white mb-2.5 group-hover:text-cyan-300 transition-colors">
+                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-sky-300 transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5 font-light">
+                    <p className="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed font-light">
                       {project.description}
                     </p>
 
-                    {/* Impact Metric Box */}
-                    <div className="p-3 rounded-2xl bg-[#090c1a]/90 border border-white/[0.08] text-xs font-mono text-emerald-400 mb-5 flex items-center justify-between shadow-inner">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span className="text-slate-300 font-sans">Core Focus:</span>
-                      </div>
-                      <span className="font-semibold text-emerald-300">{project.metrics}</span>
+                    {/* Highlights bullet previews */}
+                    <div className="space-y-1.5 mb-5 p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
+                      {project.highlights.slice(0, 2).map((h, hIdx) => (
+                        <div key={hIdx} className="flex items-center gap-2 text-xs text-slate-300 font-light">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <span className="truncate">{h}</span>
+                        </div>
+                      ))}
                     </div>
 
-                    {/* Highlights bullet preview */}
-                    {project.highlights && project.highlights.length > 0 && (
-                      <div className="space-y-1.5 mb-5 p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.05]">
-                        {project.highlights.slice(0, 2).map((highlight, hIdx) => (
-                          <div key={hIdx} className="flex items-start gap-2 text-xs text-slate-300 font-light">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                            <span>{highlight}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Tech stack pills */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech, tIdx) => (
+                    {/* Tech Badges */}
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {project.technologies.slice(0, 5).map((tech, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/[0.04] text-slate-300 border border-white/[0.08] hover:border-cyan-400/40 hover:text-white transition-colors"
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.03] text-slate-300 border border-white/[0.08]"
                         >
                           {tech}
                         </span>
                       ))}
+                      {project.technologies.length > 5 && (
+                        <span className="px-2 py-1 rounded-md text-[11px] font-mono bg-white/[0.03] text-slate-400">
+                          +{project.technologies.length - 5} more
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                {/* Card Footer Actions */}
-                <div className="p-6 sm:p-7 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                {/* Footer Actions */}
+                <div className="px-6 pb-6 pt-2 border-t border-slate-800/80 flex items-center justify-between">
                   <button
                     onClick={() => handleOpenModal(project)}
-                    onMouseEnter={() => sound.hover()}
-                    className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1.5 cursor-pointer font-mono"
+                    className="text-xs font-mono text-sky-400 hover:text-sky-300 flex items-center gap-1.5 font-medium cursor-pointer"
                   >
-                    Deep Dive
+                    <span>View Architecture</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </button>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => sound.click()}
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-purple-900/50 text-slate-300 hover:text-white border border-white/10 hover:border-purple-500/50 transition-all cursor-pointer shadow-sm"
-                      title="View Source on GitHub"
+                      className="p-2.5 rounded-xl bg-[#111628] hover:bg-[#182038] text-slate-300 hover:text-white border border-slate-800 transition-colors"
+                      title="View Source Code"
                     >
                       <GithubIcon className="w-4 h-4" />
                     </a>
@@ -225,7 +213,7 @@ export default function Projects() {
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => sound.click()}
-                      className="p-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 hover:brightness-110 text-white transition-all shadow-md shadow-purple-600/30 cursor-pointer"
+                      className="p-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:brightness-110 text-white transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
                       title="Explore Project"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -237,7 +225,7 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Modal for Deep-Dive Architecture Inspection with Spring Pop-Up - Portaled to document.body to prevent any section clipping */}
+        {/* Modal for Deep-Dive Architecture Inspection */}
         {typeof document !== 'undefined' && createPortal(
           <AnimatePresence>
             {activeModalProject && (
@@ -254,26 +242,26 @@ export default function Projects() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.90, y: 24 }}
                   transition={{ type: "spring", stiffness: 350, damping: 26 }}
-                  className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#0c0e1e]/98 border border-purple-500/40 p-6 sm:p-8 shadow-2xl text-left"
+                  className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#0c101c]/98 border border-slate-800 p-6 sm:p-8 shadow-2xl text-left"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* Top specular glow line */}
-                  <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none" />
+                  <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/50 to-transparent pointer-events-none" />
 
                   {/* Close Button */}
                   <button
                     onClick={handleCloseModal}
-                    className="absolute top-6 right-6 p-2 rounded-xl bg-purple-950/60 hover:bg-purple-900/80 text-purple-300 hover:text-white border border-purple-800/40 transition-colors cursor-pointer"
+                    className="absolute top-6 right-6 p-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
 
                   {/* Modal Category & Badge */}
                   <div className="flex items-center gap-3 mb-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-mono bg-purple-950/80 text-purple-300 border border-purple-800/40">
+                    <span className="px-3 py-1 rounded-full text-xs font-mono bg-indigo-950/60 text-indigo-300 border border-indigo-800/40">
                       {activeModalProject.badge}
                     </span>
-                    <span className="text-xs font-mono text-cyan-400">
+                    <span className="text-xs font-mono text-sky-400">
                       {activeModalProject.category}
                     </span>
                   </div>
@@ -284,7 +272,7 @@ export default function Projects() {
                   </h3>
 
                   {/* Modal Image */}
-                  <div className="relative h-60 w-full rounded-2xl overflow-hidden mb-6 border border-purple-900/30">
+                  <div className="relative h-60 w-full rounded-2xl overflow-hidden mb-6 border border-slate-800">
                     <img
                       src={activeModalProject.image}
                       alt={activeModalProject.title}
@@ -294,8 +282,8 @@ export default function Projects() {
 
                   {/* Full Description */}
                   <div className="mb-6">
-                    <h4 className="text-sm font-mono text-purple-300 uppercase tracking-wider mb-2">
-                      System Architecture & Deep Dive
+                    <h4 className="text-sm font-mono text-indigo-300 uppercase tracking-wider mb-2">
+                      System Architecture & Overview
                     </h4>
                     <p className="text-slate-300 text-sm leading-relaxed font-light">
                       {activeModalProject.fullDescription}
@@ -304,7 +292,7 @@ export default function Projects() {
 
                   {/* Highlights */}
                   <div className="mb-6">
-                    <h4 className="text-sm font-mono text-cyan-400 uppercase tracking-wider mb-3">
+                    <h4 className="text-sm font-mono text-sky-400 uppercase tracking-wider mb-3">
                       Key Technical Capabilities
                     </h4>
                     <ul className="space-y-2">
@@ -326,7 +314,7 @@ export default function Projects() {
                       {activeModalProject.technologies.map((t, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 rounded-lg text-xs font-mono bg-purple-950/40 text-purple-200 border border-purple-800/40"
+                          className="px-3 py-1 rounded-lg text-xs font-mono bg-indigo-950/40 text-indigo-200 border border-indigo-800/40"
                         >
                           {t}
                         </span>
@@ -335,23 +323,23 @@ export default function Projects() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center gap-4 pt-4 border-t border-purple-900/30">
+                  <div className="flex items-center gap-4 pt-4 border-t border-slate-800">
                     <a
                       href={activeModalProject.demoUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => sound.click()}
-                      className="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-600/30 transition-all cursor-pointer"
+                      className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
                     >
                       <ExternalLink className="w-4 h-4" />
-                      Launch Interactive Demo
+                      View Live Project
                     </a>
                     <a
                       href={activeModalProject.githubUrl}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() => sound.click()}
-                      className="py-3 px-5 rounded-xl bg-[#14182b] hover:bg-purple-900/40 text-slate-200 hover:text-white border border-purple-800/40 font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="py-3 px-5 rounded-xl bg-[#111628] hover:bg-[#182038] text-slate-200 hover:text-white border border-slate-800 font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                     >
                       <GithubIcon className="w-4 h-4" />
                       View GitHub

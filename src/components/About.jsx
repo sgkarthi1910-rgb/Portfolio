@@ -5,11 +5,7 @@ import {
   Database, 
   Sparkles, 
   GraduationCap, 
-  MapPin, 
-  Code, 
-  CheckCircle2, 
-  Layers,
-  Cpu
+  MapPin
 } from 'lucide-react';
 import { personalInfo, educationData } from '../data/portfolioData';
 import { sound } from '../utils/sound';
@@ -19,27 +15,27 @@ import AnimatedSection from './AnimatedSection';
 export default function About() {
   const pillars = [
     {
-      icon: <Bot className="w-5 h-5 text-purple-400" />,
+      icon: <Bot className="w-5 h-5 text-indigo-400" />,
       title: "Machine Learning & AI",
-      desc: "Building practical classification pipelines, predictive models, and data-driven systems using Python and Scikit-Learn.",
+      desc: "Developing predictive classification pipelines, statistical models, and data-driven systems using Python and Scikit-Learn.",
       glow: "purple"
     },
     {
-      icon: <Palette className="w-5 h-5 text-cyan-400" />,
-      title: "GUI Architecture & Graphics Design",
-      desc: "Designing intuitive graphical interfaces, component systems, and visual branding in Adobe Photoshop and Figma.",
+      icon: <Palette className="w-5 h-5 text-sky-400" />,
+      title: "GUI Architecture & Design",
+      desc: "Architecting modern graphical user interfaces, design systems, and vector assets in Figma and Adobe Photoshop.",
       glow: "cyan"
     },
     {
-      icon: <Database className="w-5 h-5 text-emerald-400" />,
-      title: "Data Science & Exploratory Analysis",
-      desc: "Performing rigorous data preprocessing, feature scaling, correlation analysis, and statistical visualization.",
+      icon: <Database className="w-5 h-5 text-teal-400" />,
+      title: "Data Science & Analytics",
+      desc: "Executing thorough exploratory data analysis (EDA), StandardScaler normalization, and correlation heatmaps.",
       glow: "emerald"
     },
     {
-      icon: <Sparkles className="w-5 h-5 text-pink-400" />,
-      title: "Mobile & Interactive Web Apps",
-      desc: "Developing cross-platform mobile and web applications in Flutter and React Native backed by Firebase services.",
+      icon: <Sparkles className="w-5 h-5 text-violet-400" />,
+      title: "Mobile & Full-Stack Apps",
+      desc: "Building cross-platform mobile and web applications with Flutter, React Native, and React 19 backed by Firebase.",
       glow: "pink"
     }
   ];
@@ -48,17 +44,17 @@ export default function About() {
     <section id="about" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header with Scrolling Pop-Up */}
+        {/* Section Header */}
         <AnimatedSection direction="pop" className="flex flex-col items-center text-center mb-16">
-          <span className="text-xs uppercase tracking-widest text-purple-400 font-mono mb-2">
-            // Profile & Overview // Chapter 01
+          <span className="text-xs uppercase tracking-widest text-indigo-400 font-mono mb-2">
+            // Profile & Background
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-cyan-400">Profile & Philosophy</span>
+            Academic Background & <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Engineering Philosophy</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-full mb-4"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-4"></div>
           <p className="text-slate-400 max-w-2xl text-sm sm:text-base font-light">
-            Artificial Intelligence & Data Science student specializing in GUI architecture, graphics design, and cross-platform applications.
+            Artificial Intelligence & Data Science student specializing in GUI architecture, modern user experiences, and cross-platform applications.
           </p>
         </AnimatedSection>
 
@@ -67,17 +63,17 @@ export default function About() {
           
           {/* Left: Bio card with PopUpCard */}
           <div className="lg:col-span-7 h-full">
-            <PopUpCard delay={0.1} glowColor="purple" className="h-full">
-              <div className="relative group/bio h-full flex flex-col justify-between p-8 sm:p-9 rounded-3xl bg-gradient-to-b from-[#13172e]/95 via-[#0d1022]/95 to-[#080913]/98 border border-white/10 hover:border-purple-500/50 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl overflow-hidden transition-[border-color,box-shadow] duration-300">
+            <PopUpCard delay={0.1} glowColor="cyan" className="h-full">
+              <div className="relative group/bio h-full flex flex-col justify-between p-8 sm:p-9 rounded-3xl bg-gradient-to-b from-[#111628]/95 via-[#0e1322]/95 to-[#0b0f19]/98 border border-slate-800/80 hover:border-indigo-500/50 shadow-xl backdrop-blur-xl overflow-hidden transition-[border-color,box-shadow] duration-300">
                 {/* Top specular glow line */}
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-purple-400/50 to-transparent pointer-events-none z-10 opacity-70 group-hover/bio:opacity-100 transition-opacity" />
+                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent pointer-events-none z-10 opacity-70 group-hover/bio:opacity-100 transition-opacity" />
 
                 {/* Ambient corner glow */}
-                <div className="absolute -top-16 -right-16 w-44 h-44 bg-purple-600/10 group-hover/bio:bg-cyan-500/15 rounded-full blur-2xl pointer-events-none transition-all duration-500" />
+                <div className="absolute -top-16 -right-16 w-44 h-44 bg-indigo-600/10 group-hover/bio:bg-sky-500/10 rounded-full blur-2xl pointer-events-none transition-all duration-500" />
 
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-500 to-cyan-400 flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-purple-600/30 border border-white/20">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-teal-400 flex items-center justify-center font-bold text-white text-xl shadow-lg shadow-indigo-600/20 border border-white/20">
                       {personalInfo.initials}
                     </div>
                     <div>
@@ -85,9 +81,9 @@ export default function About() {
                         {personalInfo.name}
                       </h3>
                       <div className="flex items-center gap-2 text-xs text-slate-300 font-mono mt-1">
-                        <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+                        <MapPin className="w-3.5 h-3.5 text-sky-400" />
                         <span>{personalInfo.location}</span>
-                        <span className="text-purple-400">•</span>
+                        <span className="text-slate-600">•</span>
                         <span>{personalInfo.timezone}</span>
                       </div>
                     </div>
@@ -101,20 +97,20 @@ export default function About() {
                 </div>
 
                 {/* Quick Domain Badges */}
-                <div className="mt-8 pt-6 border-t border-white/[0.08] flex flex-wrap gap-2">
-                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-purple-950/50 text-purple-300 border border-purple-800/40">
+                <div className="mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-indigo-950/40 text-indigo-300 border border-indigo-800/40">
                     #ArtificialIntelligence
                   </span>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-cyan-950/50 text-cyan-300 border border-cyan-800/40">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-sky-950/40 text-sky-300 border border-sky-800/40">
                     #DataScience
                   </span>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-pink-950/50 text-pink-300 border border-pink-800/40">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-slate-900/60 text-slate-300 border border-slate-700/50">
                     #GUIDesign
                   </span>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-indigo-950/50 text-indigo-300 border border-indigo-800/40">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-slate-900/60 text-slate-300 border border-slate-700/50">
                     #GraphicsDesign
                   </span>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-emerald-950/50 text-emerald-300 border border-emerald-800/40">
+                  <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-emerald-950/40 text-emerald-300 border border-emerald-800/40">
                     #MachineLearning
                   </span>
                 </div>
@@ -137,9 +133,9 @@ export default function About() {
                 >
                   <div 
                     onMouseEnter={() => sound.hover()}
-                    className="relative group/pillar h-full p-5 rounded-2xl bg-gradient-to-b from-[#13172e]/90 via-[#0d1020]/90 to-[#080912]/95 border border-white/10 hover:border-cyan-400/50 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7),inset_0_1px_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md flex flex-col justify-between overflow-hidden transition-[border-color,box-shadow] duration-300"
+                    className="relative group/pillar h-full p-5 rounded-2xl bg-gradient-to-b from-[#111628]/90 via-[#0e1322]/90 to-[#0b0f19]/95 border border-slate-800/80 hover:border-sky-400/50 shadow-md backdrop-blur-md flex flex-col justify-between overflow-hidden transition-[border-color,box-shadow] duration-300"
                   >
-                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
+                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/30 to-transparent" />
                     <div>
                       <div className="mb-3 p-2.5 rounded-xl bg-white/[0.04] w-fit border border-white/10 group-hover/pillar:scale-110 transition-transform">
                         {item.icon}
@@ -156,15 +152,15 @@ export default function About() {
             {educationData.map((edu, idx) => (
               <PopUpCard key={idx} delay={0.45} glowColor="cyan" className="w-full">
                 <div 
-                  className="relative group/edu p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-[#13172e]/95 via-[#0d1022]/95 to-[#080913]/98 border border-white/10 hover:border-cyan-400/50 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl overflow-hidden transition-[border-color,box-shadow] duration-300"
+                  className="relative group/edu p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-[#111628]/95 via-[#0e1322]/95 to-[#0b0f19]/98 border border-slate-800/80 hover:border-sky-400/50 shadow-xl backdrop-blur-xl overflow-hidden transition-[border-color,box-shadow] duration-300"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent pointer-events-none opacity-70 group-hover/edu:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/40 to-transparent pointer-events-none opacity-70 group-hover/edu:opacity-100 transition-opacity" />
                   <div className="flex items-start gap-4">
-                    <div className="p-3.5 rounded-2xl bg-cyan-950/40 border border-cyan-800/40 text-cyan-300 shrink-0 shadow-md">
-                      <GraduationCap className="w-6 h-6 text-cyan-400" />
+                    <div className="p-3.5 rounded-2xl bg-sky-950/40 border border-sky-800/40 text-sky-300 shrink-0 shadow-md">
+                      <GraduationCap className="w-6 h-6 text-sky-400" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider font-semibold">
+                      <span className="text-[11px] font-mono text-sky-400 uppercase tracking-wider font-semibold">
                         {edu.period}
                       </span>
                       <h4 className="text-base sm:text-lg font-bold text-white mt-0.5">

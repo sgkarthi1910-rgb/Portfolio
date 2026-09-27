@@ -1,13 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft, Sparkles } from 'lucide-react';
-import { terminalCommands, personalInfo } from '../data/portfolioData';
+import { Terminal as TerminalIcon, X, Maximize2, Minimize2 } from 'lucide-react';
+import { terminalCommands } from '../data/portfolioData';
 import { sound } from '../utils/sound';
 
 export default function InteractiveTerminal({ isOpen, onClose }) {
   const [history, setHistory] = useState([
-    { type: 'system', text: 'Welcome to GuruShell v2.4.0-release [Selva Guru Karthikeyan P]' },
-    { type: 'system', text: "Type 'help' to see available commands, or 'projects' to view showcase." }
+    { type: 'system', text: 'Selva Guru Developer CLI v2.4.0 [AI & Software Engineering Environment]' },
+    { type: 'system', text: "Type 'help' to see available commands, or 'projects' to inspect featured work." }
   ]);
   const [inputVal, setInputVal] = useState('');
   const [commandHistory, setCommandHistory] = useState([]);
@@ -65,13 +65,7 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         return;
       }
 
-      if (lower === 'matrix') {
-        sound.matrix();
-        newHistory.push({
-          type: 'matrix',
-          text: "WAKE UP, NEO...\nTHE MATRIX HAS YOU...\nFOLLOW THE WHITE RABBIT 🐇\n[CYBERSTREAM SIMULATED]"
-        });
-      } else if (lower.startsWith('echo ')) {
+      if (lower.startsWith('echo ')) {
         newHistory.push({ type: 'output', text: trimmed.substring(5) });
       } else if (lower === 'date') {
         newHistory.push({ type: 'output', text: new Date().toString() });
@@ -114,13 +108,13 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
   return createPortal(
     <div className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn">
       <div 
-        className={`relative w-full rounded-2xl bg-[#090b14] border border-purple-600/50 shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${
+        className={`relative w-full rounded-2xl bg-[#0c101c] border border-slate-800 shadow-2xl flex flex-col overflow-hidden transition-all duration-300 ${
           isFullScreen ? 'h-full max-w-full' : 'max-w-3xl h-[600px] max-h-[85vh]'
         }`}
         onClick={() => inputRef.current?.focus()}
       >
         {/* Terminal Header */}
-        <div className="flex items-center justify-between px-4 py-3 bg-[#111424] border-b border-purple-900/40 select-none">
+        <div className="flex items-center justify-between px-4 py-3 bg-[#101424] border-b border-slate-800 select-none">
           <div className="flex items-center gap-2">
             <span 
               onClick={onClose} 
@@ -137,9 +131,9 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
               className="w-3.5 h-3.5 rounded-full bg-emerald-500 hover:opacity-80 cursor-pointer inline-block" 
               title="Clear terminal" 
             />
-            <span className="ml-3 text-xs font-mono text-purple-300 flex items-center gap-1.5">
-              <TerminalIcon className="w-3.5 h-3.5 text-cyan-400" />
-              <span>guru@archlinux:~ (GuruShell v2.4)</span>
+            <span className="ml-3 text-xs font-mono text-indigo-300 flex items-center gap-1.5">
+              <TerminalIcon className="w-3.5 h-3.5 text-sky-400" />
+              <span>selva@devbox:~ (cli v2.4)</span>
             </span>
           </div>
 
@@ -160,11 +154,11 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         </div>
 
         {/* Terminal Output Area */}
-        <div className="flex-1 p-4 sm:p-6 overflow-y-auto font-mono text-xs sm:text-sm text-left leading-relaxed space-y-2 bg-[#080911]">
+        <div className="flex-1 p-4 sm:p-6 overflow-y-auto font-mono text-xs sm:text-sm text-left leading-relaxed space-y-2 bg-[#0a0d17]">
           {history.map((item, idx) => {
             if (item.type === 'system') {
               return (
-                <div key={idx} className="text-cyan-400/90 font-medium">
+                <div key={idx} className="text-sky-400 font-medium">
                   {item.text}
                 </div>
               );
@@ -172,15 +166,8 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
             if (item.type === 'user') {
               return (
                 <div key={idx} className="flex items-center gap-2 text-white">
-                  <span className="text-purple-400 font-bold">sgk@terminal:~$</span>
+                  <span className="text-indigo-400 font-bold">selva@dev:~$</span>
                   <span>{item.text}</span>
-                </div>
-              );
-            }
-            if (item.type === 'matrix') {
-              return (
-                <div key={idx} className="text-emerald-400 font-bold whitespace-pre-line bg-black/60 p-3 rounded-lg border border-emerald-500/30">
-                  {item.text}
                 </div>
               );
             }
@@ -200,7 +187,7 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
 
           {/* Current prompt line */}
           <div className="flex items-center gap-2 pt-2">
-            <span className="text-purple-400 font-bold shrink-0">sgk@terminal:~$</span>
+            <span className="text-indigo-400 font-bold shrink-0">selva@dev:~$</span>
             <input
               ref={inputRef}
               type="text"
@@ -217,17 +204,17 @@ export default function InteractiveTerminal({ isOpen, onClose }) {
         </div>
 
         {/* Quick Suggestion bar */}
-        <div className="px-4 py-2 bg-[#0d0f1c] border-t border-purple-900/30 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="px-4 py-2 bg-[#0c101c] border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
           <div className="flex items-center gap-2 overflow-x-auto py-1">
             <span className="text-slate-500 hidden sm:inline">Try:</span>
-            {['help', 'about', 'skills', 'projects', 'sudo hire', 'matrix'].map((cmd) => (
+            {['help', 'about', 'skills', 'projects', 'ml', 'gui', 'contact', 'sudo hire'].map((cmd) => (
               <button
                 key={cmd}
                 onClick={() => {
                   setInputVal(cmd);
                   inputRef.current?.focus();
                 }}
-                className="px-2 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/30 hover:bg-purple-900/50 hover:text-white transition-colors"
+                className="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700/70 hover:bg-indigo-950/60 hover:text-white transition-colors"
               >
                 {cmd}
               </button>

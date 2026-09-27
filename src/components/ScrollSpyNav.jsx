@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { sound } from '../utils/sound';
 
 const SECTIONS = [
-  { id: 'hero', label: 'Home', preview: 'Chapter 01 • Selva Guru Karthikeyan P • AI & GUI Designer' },
-  { id: 'about', label: 'About', preview: 'Chapter 02 • Scholar Profile, Philosophy & Education' },
-  { id: 'skills', label: 'Skills', preview: 'Chapter 03 • AI, Deep Learning, Data Science & GUI Toolchains' },
-  { id: 'projects', label: 'Projects', preview: 'Chapter 04 • AI Models, Predictive Dashboards & GUI Portfolios' },
-  { id: 'experience', label: 'Milestones', preview: 'Chapter 05 • Experience, Fellowships & Accreditations' },
-  { id: 'contact', label: 'Contact', preview: 'Chapter 06 • Direct Transmission & Message Uplink' }
+  { id: 'hero', label: 'Home', preview: 'Selva Guru Karthikeyan P • AI & GUI Engineering' },
+  { id: 'about', label: 'About', preview: 'Profile, Academic Background & Vision' },
+  { id: 'skills', label: 'Skills', preview: 'Machine Learning, Mobile & GUI Toolchains' },
+  { id: 'projects', label: 'Projects', preview: 'SIH Hackathon, AI Assistant & ML Pipelines' },
+  { id: 'experience', label: 'Experience', preview: 'Practical Milestones & Accreditations' },
+  { id: 'contact', label: 'Contact', preview: 'Direct Inquiries & Collaboration' }
 ];
 
 export default function ScrollSpyNav() {
@@ -51,7 +51,7 @@ export default function ScrollSpyNav() {
   return (
     <div className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-4 pointer-events-auto">
       {/* Background Rail */}
-      <div className="absolute top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-purple-600/40 to-transparent -z-10" />
+      <div className="absolute top-2 bottom-2 w-[1px] bg-gradient-to-b from-transparent via-indigo-500/40 to-transparent -z-10" />
 
       {SECTIONS.map((sec) => {
         const isActive = activeSection === sec.id;
@@ -77,9 +77,9 @@ export default function ScrollSpyNav() {
                   transition={{ duration: 0.2 }}
                   className="absolute right-7 pointer-events-none whitespace-nowrap"
                 >
-                  <div className="px-3 py-1.5 rounded-xl bg-[#0d1020]/95 backdrop-blur-xl border border-purple-500/40 shadow-xl shadow-black/50 text-left">
+                  <div className="px-3 py-1.5 rounded-xl bg-[#0e1322]/95 backdrop-blur-xl border border-slate-700/80 shadow-xl shadow-black/50 text-left">
                     <div className="flex items-center gap-1.5 text-[11px] font-bold text-white">
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
                       <span>{sec.label}</span>
                     </div>
                     {isHovered && (
@@ -97,8 +97,8 @@ export default function ScrollSpyNav() {
               onClick={() => scrollTo(sec.id)}
               className={`transition-all duration-300 rounded-full cursor-pointer flex items-center justify-center ${
                 isActive
-                  ? 'w-4 h-4 bg-gradient-to-tr from-purple-500 to-cyan-400 shadow-[0_0_12px_#38bdf8] scale-110'
-                  : 'w-2.5 h-2.5 bg-slate-700 hover:bg-purple-400 hover:scale-125'
+                  ? 'w-4 h-4 bg-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.6)] scale-110'
+                  : 'w-2.5 h-2.5 bg-slate-700 hover:bg-sky-400 hover:scale-125'
               }`}
               title={sec.label}
             >

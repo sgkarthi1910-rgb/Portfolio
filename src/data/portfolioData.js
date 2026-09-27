@@ -227,28 +227,28 @@ export const certificationsData = [
 
 export const terminalCommands = {
   help: [
-    "AI & Data Science Command Deck:",
-    "  about        - Inspect Profile (Selva Guru Karthikeyan P)",
+    "Developer CLI Command Deck:",
+    "  about        - View Profile (Selva Guru Karthikeyan P)",
     "  skills       - View Machine Learning, Mobile & GUI Design Stacks",
     "  projects     - List Real Work (SIH, AI Assistant, ML Pipeline, Flutter)",
-    "  contact      - Establish Direct Comm Link with Selva Guru",
-    "  ml           - Query Machine Learning & Data Science Pipeline Telemetry",
-    "  gui          - Query Design System Tokens & Color Palettes",
-    "  sudo hire    - Issue Priority Project / Opportunity Invitation",
+    "  contact      - Contact & Communication Channels",
+    "  ml           - Query Machine Learning & Data Science Pipeline Details",
+    "  gui          - View UI/UX Design System Tokens & Specifications",
+    "  sudo hire    - Direct Opportunity Invitation",
     "  clear        - Clear Terminal Output"
   ],
   ml: [
-    "DATA SCIENCE & ML TELEMETRY: SCIKIT-LEARN & PYTHON",
+    "DATA SCIENCE & ML ARCHITECTURE: SCIKIT-LEARN & PYTHON",
     "Model: RandomForestClassifier (n_estimators=100)",
     "Preprocessing: StandardScaler Normalization (80:20 Train-Test)",
     "Optimization: GridSearchCV with 5-Fold Cross-Validation",
-    "Status: Optimal Convergence • Exported Heatmaps & Importance Rankings"
+    "Status: Validated & Operational • Exported Heatmaps & Importance Metrics"
   ],
   gui: [
-    "COSMIC GUI DESIGN SYSTEM TOKENS:",
-    "Primary: #38bdf8 (Electric Cyan) • Secondary: #a855f7 (Cosmic Violet)",
-    "Background: #08090e (Deep Cosmic Obsidian) • Typography: Inter / JetBrains Mono",
-    "Design Principles: 60 FPS Micro-interactions, Glassmorphism, Clean Hierarchy"
+    "PROFESSIONAL DESIGN SYSTEM SPECIFICATIONS:",
+    "Primary: #6366f1 (Indigo) • Secondary: #38bdf8 (Sky Cyan)",
+    "Background: #0b0f19 (Slate Navy Dark) • Typography: Inter / JetBrains Mono",
+    "Design Principles: 60 FPS Micro-interactions, Accessible Hierarchy, Clean Contrast"
   ],
   about: [
     "Selva Guru Karthikeyan P",

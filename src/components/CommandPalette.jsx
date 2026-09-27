@@ -6,12 +6,8 @@ import {
   FileText, 
   Mail, 
   FolderGit2, 
-  Sparkles, 
   ExternalLink, 
-  Volume2, 
-  X, 
   ArrowRight,
-  Code,
   User,
   Layers,
   Award
@@ -31,8 +27,8 @@ export default function CommandPalette({
   const actions = [
     {
       id: 'projects',
-      title: 'Explore AI & GUI Portfolios',
-      subtitle: 'View AI models, data science pipelines, and GUI design systems',
+      title: 'View Projects & Case Studies',
+      subtitle: 'Explore AI models, ML pipelines, and mobile applications',
       icon: FolderGit2,
       category: 'Navigation',
       perform: () => {
@@ -42,8 +38,8 @@ export default function CommandPalette({
     },
     {
       id: 'terminal',
-      title: 'Launch AI & GUI Terminal',
-      subtitle: 'Open the interactive Python/AI & design token terminal',
+      title: 'Open Developer CLI',
+      subtitle: 'Launch interactive terminal emulator with quick commands',
       icon: Terminal,
       category: 'Interactive',
       perform: onOpenTerminal
@@ -58,8 +54,8 @@ export default function CommandPalette({
     },
     {
       id: 'skills',
-      title: 'Inspect Technical Mastery',
-      subtitle: 'Deep Learning, Data Science, Figma, and GUI proficiencies',
+      title: 'Explore Technical Skills',
+      subtitle: 'Machine learning, Python, Flutter, Figma, and GUI proficiencies',
       icon: Layers,
       category: 'Navigation',
       perform: () => {
@@ -70,7 +66,7 @@ export default function CommandPalette({
     {
       id: 'about',
       title: 'About Selva Guru Karthikeyan P',
-      subtitle: 'AI & Data Science scholar, GUI & graphics design philosophy',
+      subtitle: 'AI & Data Science background, engineering philosophy',
       icon: User,
       category: 'Navigation',
       perform: () => {
@@ -81,7 +77,7 @@ export default function CommandPalette({
     {
       id: 'experience',
       title: 'View Career & Milestones',
-      subtitle: 'Work experience, certifications, and hackathons',
+      subtitle: 'Hackathons, internships, and certifications',
       icon: Award,
       category: 'Navigation',
       perform: () => {
@@ -132,10 +128,6 @@ export default function CommandPalette({
     act.category.toLowerCase().includes(query.toLowerCase())
   );
 
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
   // Lock background scroll when open
   useEffect(() => {
     if (isOpen) {
@@ -155,7 +147,6 @@ export default function CommandPalette({
         if (isOpen) {
           onClose();
         } else {
-          // Open
           sound.click();
           window.dispatchEvent(new CustomEvent('open-command-palette'));
         }
@@ -196,22 +187,25 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-xl rounded-2xl bg-[#0c0e1a] border border-purple-500/40 shadow-2xl shadow-purple-950/50 overflow-hidden text-left"
+        className="w-full max-w-xl rounded-2xl bg-[#0c101c] border border-slate-800 shadow-2xl overflow-hidden text-left"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-purple-900/30 bg-[#121526]">
-          <Search className="w-5 h-5 text-cyan-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800 bg-[#101424]">
+          <Search className="w-5 h-5 text-sky-400 shrink-0" />
           <input
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedIndex(0);
+            }}
             onKeyDown={handleKeyNav}
             placeholder="Type a command or jump to section... (e.g. projects, resume, contact)"
             className="flex-1 bg-transparent text-white text-sm outline-none placeholder:text-slate-500 font-medium"
             autoFocus
           />
-          <kbd className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-950/80 text-purple-300 border border-purple-800/40">
+          <kbd className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-700">
             ESC
           </kbd>
         </div>
@@ -233,18 +227,18 @@ export default function CommandPalette({
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all ${
                     isSelected 
-                      ? 'bg-gradient-to-r from-purple-950/80 to-indigo-950/80 border border-purple-600/40 text-white' 
-                      : 'hover:bg-purple-950/30 text-slate-300'
+                      ? 'bg-indigo-950/60 border border-indigo-500/40 text-white' 
+                      : 'hover:bg-slate-900/40 text-slate-300'
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded-lg ${isSelected ? 'bg-purple-600 text-white' : 'bg-[#15192c] text-purple-300'}`}>
+                    <div className={`p-2 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-[#151a2e] text-indigo-300'}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
                       <div className="text-xs sm:text-sm font-semibold flex items-center gap-2">
                         <span>{act.title}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-purple-900/40 text-purple-300 border border-purple-800/30">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-300 border border-slate-800">
                           {act.category}
                         </span>
                       </div>
@@ -255,7 +249,7 @@ export default function CommandPalette({
                   </div>
 
                   {isSelected && (
-                    <ArrowRight className="w-4 h-4 text-cyan-400 shrink-0 mr-1 animate-pulse" />
+                    <ArrowRight className="w-4 h-4 text-sky-400 shrink-0 mr-1 animate-pulse" />
                   )}
                 </div>
               );
@@ -264,12 +258,12 @@ export default function CommandPalette({
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="px-4 py-2 bg-[#090b14] border-t border-purple-900/30 flex items-center justify-between text-[11px] font-mono text-slate-400">
+        <div className="px-4 py-2 bg-[#090c16] border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-400">
           <div className="flex items-center gap-3">
             <span>↑↓ to navigate</span>
             <span>↵ to select</span>
           </div>
-          <span className="text-purple-400">Command Palette</span>
+          <span className="text-indigo-400">Command Palette</span>
         </div>
       </div>
     </div>,

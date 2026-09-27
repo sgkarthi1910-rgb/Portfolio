@@ -54,7 +54,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-[#08090e]/85 backdrop-blur-md border-b border-purple-900/30 py-3 shadow-lg shadow-black/40' 
+          ? 'bg-[#0b0f19]/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-lg shadow-black/40' 
           : 'bg-transparent py-5'
       }`}
     >
@@ -68,16 +68,16 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
             onMouseEnter={() => sound.hover()}
             className="group flex items-center gap-3.5 cursor-pointer select-none"
           >
-            <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 p-[1.5px] shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-[#0d0f18] rounded-[10px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-300 text-sm tracking-wider">
+            <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-teal-400 p-[1.5px] shadow-md shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-all duration-300 group-hover:scale-105">
+              <div className="w-full h-full bg-[#0e1322] rounded-[10px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-sky-300 text-sm tracking-wider">
                 {personalInfo.initials}
               </div>
             </div>
             <div className="flex flex-col justify-center text-left min-w-0">
-              <span className="font-bold text-white text-base tracking-tight leading-tight group-hover:text-purple-300 transition-colors whitespace-nowrap block">
+              <span className="font-bold text-white text-base tracking-tight leading-tight group-hover:text-indigo-300 transition-colors whitespace-nowrap block">
                 {personalInfo.shortName}
               </span>
-              <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-purple-300/90 whitespace-nowrap mt-0.5 uppercase">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-400 whitespace-nowrap mt-0.5 uppercase">
                 <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span>AI &amp; GUI DESIGNER</span>
               </div>
@@ -85,7 +85,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#121524]/60 backdrop-blur-lg px-4 py-1.5 rounded-full border border-purple-900/40 shadow-inner">
+          <nav className="hidden md:flex items-center gap-1 bg-[#0e1322]/80 backdrop-blur-lg px-4 py-1.5 rounded-full border border-slate-800 shadow-inner">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -96,7 +96,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                   onMouseEnter={() => sound.hover()}
                   className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
-                      ? 'text-white bg-gradient-to-r from-purple-600 to-indigo-600 shadow-sm shadow-purple-500/30'
+                      ? 'text-white bg-indigo-600 shadow-sm shadow-indigo-500/30'
                       : 'text-slate-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -115,12 +115,12 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                 onOpenCommandPalette?.();
               }}
               onMouseEnter={() => sound.hover()}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111424] hover:bg-[#1b1f36] border border-purple-900/40 text-slate-300 hover:text-white text-xs font-mono transition-all"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111628] hover:bg-[#182038] border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition-all"
               title="Search and Quick Actions"
             >
-              <Search className="w-3.5 h-3.5 text-cyan-400" />
+              <Search className="w-3.5 h-3.5 text-sky-400" />
               <span className="text-slate-400">Search</span>
-              <kbd className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-950 text-purple-300 border border-purple-800/40">
+              <kbd className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-700">
                 ⌘K
               </kbd>
             </button>
@@ -132,30 +132,30 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                 onOpenTerminal();
               }}
               onMouseEnter={() => sound.hover()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141829] hover:bg-[#1e233d] border border-purple-800/40 text-purple-300 text-xs font-mono transition-all hover:border-purple-500"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111628] hover:bg-[#182038] border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition-all"
               title="Open Interactive Developer CLI"
             >
-              <Terminal className="w-3.5 h-3.5 text-purple-400" />
-              <span>Dev CLI</span>
+              <Terminal className="w-3.5 h-3.5 text-indigo-400" />
+              <span>CLI</span>
             </button>
 
-            {/* Cosmic Audio & Ambience Toggle */}
+            {/* Audio Toggle */}
             <button
               onClick={toggleSound}
               className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
                 soundEnabled 
-                  ? 'border-cyan-400/60 text-cyan-300 bg-cyan-950/40 shadow-[0_0_15px_rgba(56,189,248,0.25)]' 
+                  ? 'border-sky-400/60 text-sky-300 bg-sky-950/40 shadow-[0_0_12px_rgba(56,189,248,0.2)]' 
                   : 'border-slate-800 text-slate-400 hover:text-slate-200 bg-slate-900/50'
               }`}
-              title={soundEnabled ? "Cosmic Space Ambience & Audio: Active (Click to Mute)" : "Cosmic Space Ambience & Audio: Muted (Click to Enable)"}
+              title={soundEnabled ? "UI Audio Effects: Active (Click to Mute)" : "UI Audio Effects: Muted (Click to Enable)"}
             >
               {soundEnabled ? (
                 <>
-                  <Volume2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <Volume2 className="w-4 h-4 text-sky-400 shrink-0" />
                   <div className="flex items-end gap-0.5 h-3">
-                    <span className="w-0.5 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDuration: '0.6s' }} />
-                    <span className="w-0.5 h-3 bg-purple-400 rounded-full animate-bounce" style={{ animationDuration: '0.8s', animationDelay: '0.15s' }} />
-                    <span className="w-0.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDuration: '0.5s', animationDelay: '0.3s' }} />
+                    <span className="w-0.5 h-2 bg-sky-400 rounded-full animate-bounce" style={{ animationDuration: '0.6s' }} />
+                    <span className="w-0.5 h-3 bg-indigo-400 rounded-full animate-bounce" style={{ animationDuration: '0.8s', animationDelay: '0.15s' }} />
+                    <span className="w-0.5 h-1.5 bg-sky-400 rounded-full animate-bounce" style={{ animationDuration: '0.5s', animationDelay: '0.3s' }} />
                   </div>
                 </>
               ) : (
@@ -163,15 +163,15 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
               )}
             </button>
 
-            {/* Let's Talk CTA */}
+            {/* Contact CTA */}
             <a
               href="#contact"
               onClick={() => sound.click()}
               onMouseEnter={() => sound.hover()}
-              className="relative group overflow-hidden px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 text-white text-xs font-semibold shadow-md shadow-purple-600/30 hover:shadow-purple-500/50 transition-all duration-300 hover:scale-[1.02]"
+              className="relative group overflow-hidden px-4 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/25 transition-all duration-300 hover:scale-[1.02]"
             >
               <span className="flex items-center gap-1.5">
-                Quantum Uplink
+                Get In Touch
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </span>
             </a>
@@ -184,7 +184,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                 sound.click();
                 onOpenCommandPalette?.();
               }}
-              className="p-2 rounded-lg bg-[#141829] border border-purple-800/40 text-cyan-300"
+              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-sky-300"
               title="Search"
             >
               <Search className="w-4 h-4" />
@@ -195,7 +195,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                 sound.click();
                 onOpenTerminal();
               }}
-              className="p-2 rounded-lg bg-[#141829] border border-purple-800/40 text-purple-300"
+              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-indigo-300"
               title="Terminal"
             >
               <Terminal className="w-4 h-4" />
@@ -206,7 +206,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                 sound.click();
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-slate-300 hover:text-white"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -215,7 +215,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#0e101d]/95 backdrop-blur-xl border border-purple-800/40 shadow-2xl flex flex-col gap-2">
+          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#0e1322]/98 backdrop-blur-xl border border-slate-800 shadow-2xl flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -224,22 +224,22 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                   sound.click();
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-purple-900/30 transition-colors"
+                className="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-2 border-t border-purple-900/30 flex items-center justify-between">
+            <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
               <button
                 onClick={toggleSound}
                 className={`flex items-center gap-2 text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                   soundEnabled
-                    ? 'border-cyan-500/50 text-cyan-300 bg-cyan-950/30'
+                    ? 'border-sky-500/50 text-sky-300 bg-sky-950/30'
                     : 'border-slate-800 text-slate-400'
                 }`}
               >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-cyan-400" /> : <VolumeX className="w-4 h-4" />}
-                <span>Cosmic Audio: {soundEnabled ? 'Active' : 'Muted'}</span>
+                {soundEnabled ? <Volume2 className="w-4 h-4 text-sky-400" /> : <VolumeX className="w-4 h-4" />}
+                <span>UI Audio: {soundEnabled ? 'Active' : 'Muted'}</span>
               </button>
 
               <a
@@ -248,7 +248,7 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
                   sound.click();
                   setMobileMenuOpen(false);
                 }}
-                className="px-3 py-1.5 rounded-lg bg-purple-600 text-xs text-white font-medium"
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs text-white font-medium"
               >
                 Contact
               </a>

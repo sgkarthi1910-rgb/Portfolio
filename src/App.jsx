@@ -16,7 +16,6 @@ import CommandPalette from './components/CommandPalette';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import CustomCursor from './components/CustomCursor';
 import ScrollInformationHUD from './components/ScrollInformationHUD';
-import AchievementPopups from './components/AchievementPopups';
 import ScrollSpyNav from './components/ScrollSpyNav';
 import './App.css';
 
@@ -32,26 +31,23 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#010206] text-slate-100 selection:bg-purple-600 selection:text-white overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-indigo-600 selection:text-white overflow-x-hidden">
       {/* Scroll Progress Bar at very top */}
       <ScrollProgressBar />
 
-      {/* Cybernetic Smooth Following Cursor */}
+      {/* Modern Precision Following Cursor */}
       <CustomCursor />
 
-      {/* Photorealistic Astronomical Canvas & Astrometry Engine */}
+      {/* Technical Blueprint & AI Network Background */}
       <ParticleBackground />
 
-      {/* Vertical Scroll-Spy Rail with Horizontal Info Pop-Ups */}
+      {/* Vertical Navigation Rail */}
       <ScrollSpyNav />
 
-      {/* Real-time Dynamic Section Context HUD (Bottom-Left Pop-Up) */}
+      {/* Current Section Context Indicator */}
       <ScrollInformationHUD />
 
-      {/* Scroll Milestone & Achievement Unlocked Toasts (Top-Right Pop-Up) */}
-      <AchievementPopups />
-
-      {/* Glassmorphic Navigation with Command Palette Trigger */}
+      {/* Navigation Header with Command Palette Trigger */}
       <Navbar 
         onOpenTerminal={() => setTerminalOpen(true)} 
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
@@ -64,12 +60,12 @@ export default function App() {
           onOpenResumeModal={() => setResumeOpen(true)}
         />
         
-        {/* Infinite Tech Marquee Strip */}
+        {/* Tech Marquee Strip */}
         <TechMarquee />
 
         <About />
 
-        {/* High-Tech Bento Grid Cockpit */}
+        {/* Engineering & Architecture Overview */}
         <BentoGrid />
 
         <Skills />
@@ -95,7 +91,7 @@ export default function App() {
         }}
       />
 
-      {/* Interactive Terminal Emulator */}
+      {/* Interactive Developer CLI */}
       <InteractiveTerminal 
         isOpen={terminalOpen} 
         onClose={() => setTerminalOpen(false)} 
