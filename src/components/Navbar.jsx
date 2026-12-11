@@ -46,8 +46,8 @@ export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenRes
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled
-          ? 'bg-[#08090B]/90 backdrop-blur-md border-b border-white/[0.08]'
+        isScrolled || mobileMenuOpen
+          ? 'bg-[#08090B]/95 backdrop-blur-md border-b border-white/[0.08]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
@@ -151,11 +151,11 @@ export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenRes
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden bg-[#08090B]/98 backdrop-blur-md border-b border-white/[0.08]"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden bg-[#08090B] border-b border-white/[0.08] shadow-2xl"
           >
             <nav aria-label="Mobile Navigation" className="px-5 py-4 flex flex-col space-y-1">
               {NAV_LINKS.map((link) => {
@@ -164,7 +164,16 @@ export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenRes
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMobileMenuOpen(false);
+                      const target = document.getElementById(link.id);
+                      if (target) {
+                        setTimeout(() => {
+                          target.scrollIntoView({ behavior: 'smooth' });
+                        }, 60);
+                      }
+                    }}
                     className={`min-h-[44px] px-3.5 rounded-md flex items-center justify-between text-xs font-mono uppercase tracking-wider transition-colors ${
                       isActive
                         ? 'bg-[#101216] text-[#F2F4F8] border-l-2 border-[#637CFF]'
