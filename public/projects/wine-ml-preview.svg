@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <rect width="1200" height="750" fill="#08090B"/>
+  <defs>
+    <pattern id="wg" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="wglow" cx="70%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#637CFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#08090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#wg)"/>
+  <rect width="1200" height="750" fill="url(#wglow)"/>
+
+  <!-- Main Window -->
+  <rect x="84" y="72" width="1032" height="606" rx="10" fill="#101216" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <rect x="84" y="72" width="1032" height="48" rx="10" fill="#0D0F13"/>
+  <line x1="84" y1="120" x2="1116" y2="120" stroke="rgba(255,255,255,0.08)"/>
+
+  <circle cx="116" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="136" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="156" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <text x="190" y="101" fill="#9DA5B4" font-family="monospace" font-size="14" letter-spacing="1.5">WINE_QUALITY_ML // EDA &amp; CLASSIFICATION PIPELINE</text>
+  <rect x="930" y="84" width="162" height="24" rx="4" fill="rgba(99,124,255,0.14)" stroke="rgba(99,124,255,0.4)"/>
+  <text x="1011" y="100" text-anchor="middle" fill="#8EA2FF" font-family="monospace" font-size="11" font-weight="600">SCIKIT-LEARN</text>
+
+  <!-- Left Panel: Correlation Heatmap Matrix -->
+  <rect x="116" y="148" width="460" height="498" rx="6" fill="#0B0D10" stroke="rgba(255,255,255,0.08)"/>
+  <text x="142" y="184" fill="#637CFF" font-family="monospace" font-size="12" letter-spacing="1.5">SEABORN CORRELATION HEATMAP</text>
+
+  <!-- 6x6 Heatmap Grid -->
+  <g transform="translate(152, 212)">
+    <rect x="0" y="0" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+    <rect x="64" y="0" width="60" height="60" fill="#637CFF" fill-opacity="0.22"/>
+    <rect x="128" y="0" width="60" height="60" fill="#34D399" fill-opacity="0.35"/>
+    <rect x="192" y="0" width="60" height="60" fill="#637CFF" fill-opacity="0.15"/>
+    <rect x="256" y="0" width="60" height="60" fill="#F43F5E" fill-opacity="0.30"/>
+    <rect x="320" y="0" width="60" height="60" fill="#637CFF" fill-opacity="0.52"/>
+
+    <rect x="0" y="64" width="60" height="60" fill="#637CFF" fill-opacity="0.22"/>
+    <rect x="64" y="64" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+    <rect x="128" y="64" width="60" height="60" fill="#F43F5E" fill-opacity="0.42"/>
+    <rect x="192" y="64" width="60" height="60" fill="#637CFF" fill-opacity="0.28"/>
+    <rect x="256" y="64" width="60" height="60" fill="#34D399" fill-opacity="0.18"/>
+    <rect x="320" y="64" width="60" height="60" fill="#F43F5E" fill-opacity="0.45"/>
+
+    <rect x="0" y="128" width="60" height="60" fill="#34D399" fill-opacity="0.35"/>
+    <rect x="64" y="128" width="60" height="60" fill="#F43F5E" fill-opacity="0.42"/>
+    <rect x="128" y="128" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+    <rect x="192" y="128" width="60" height="60" fill="#34D399" fill-opacity="0.30"/>
+    <rect x="256" y="128" width="60" height="60" fill="#637CFF" fill-opacity="0.24"/>
+    <rect x="320" y="128" width="60" height="60" fill="#34D399" fill-opacity="0.48"/>
+
+    <rect x="0" y="192" width="60" height="60" fill="#637CFF" fill-opacity="0.15"/>
+    <rect x="64" y="192" width="60" height="60" fill="#637CFF" fill-opacity="0.28"/>
+    <rect x="128" y="192" width="60" height="60" fill="#34D399" fill-opacity="0.30"/>
+    <rect x="192" y="192" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+    <rect x="256" y="192" width="60" height="60" fill="#F43F5E" fill-opacity="0.20"/>
+    <rect x="320" y="192" width="60" height="60" fill="#637CFF" fill-opacity="0.26"/>
+
+    <rect x="0" y="256" width="60" height="60" fill="#F43F5E" fill-opacity="0.30"/>
+    <rect x="64" y="256" width="60" height="60" fill="#34D399" fill-opacity="0.18"/>
+    <rect x="128" y="256" width="60" height="60" fill="#637CFF" fill-opacity="0.24"/>
+    <rect x="192" y="256" width="60" height="60" fill="#F43F5E" fill-opacity="0.20"/>
+    <rect x="256" y="256" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+    <rect x="320" y="256" width="60" height="60" fill="#34D399" fill-opacity="0.32"/>
+
+    <rect x="0" y="320" width="60" height="60" fill="#637CFF" fill-opacity="0.52"/>
+    <rect x="64" y="320" width="60" height="60" fill="#F43F5E" fill-opacity="0.45"/>
+    <rect x="128" y="320" width="60" height="60" fill="#34D399" fill-opacity="0.48"/>
+    <rect x="192" y="320" width="60" height="60" fill="#637CFF" fill-opacity="0.26"/>
+    <rect x="256" y="320" width="60" height="60" fill="#34D399" fill-opacity="0.32"/>
+    <rect x="320" y="320" width="60" height="60" fill="#637CFF" fill-opacity="0.85"/>
+  </g>
+  <text x="152" y="622" fill="#9DA5B4" font-family="monospace" font-size="12">11 Physicochemical Features · Matplotlib / Seaborn</text>
+
+  <!-- Right Panel: Feature Importance & ML Pipeline -->
+  <rect x="600" y="148" width="484" height="498" rx="6" fill="#0B0D10" stroke="rgba(255,255,255,0.08)"/>
+  <text x="628" y="184" fill="#34D399" font-family="monospace" font-size="12" letter-spacing="1.5">FEATURE IMPORTANCE &amp; PIPELINE</text>
+
+  <!-- Feature Bars -->
+  <g font-family="monospace" font-size="12">
+    <text x="628" y="226" fill="#F2F4F8">alcohol</text>
+    <rect x="780" y="214" width="260" height="14" rx="2" fill="#101216"/>
+    <rect x="780" y="214" width="234" height="14" rx="2" fill="#637CFF"/>
+
+    <text x="628" y="264" fill="#D1D5DB">volatile_acidity</text>
+    <rect x="780" y="252" width="260" height="14" rx="2" fill="#101216"/>
+    <rect x="780" y="252" width="188" height="14" rx="2" fill="#637CFF" fill-opacity="0.8"/>
+
+    <text x="628" y="302" fill="#D1D5DB">sulphates</text>
+    <rect x="780" y="290" width="260" height="14" rx="2" fill="#101216"/>
+    <rect x="780" y="290" width="156" height="14" rx="2" fill="#34D399" fill-opacity="0.85"/>
+
+    <text x="628" y="340" fill="#D1D5DB">citric_acid</text>
+    <rect x="780" y="328" width="260" height="14" rx="2" fill="#101216"/>
+    <rect x="780" y="328" width="124" height="14" rx="2" fill="#34D399" fill-opacity="0.65"/>
+
+    <text x="628" y="378" fill="#D1D5DB">density</text>
+    <rect x="780" y="366" width="260" height="14" rx="2" fill="#101216"/>
+    <rect x="780" y="366" width="96" height="14" rx="2" fill="#9DA5B4" fill-opacity="0.5"/>
+  </g>
+
+  <!-- Pipeline Stages -->
+  <g font-family="monospace" font-size="12">
+    <rect x="628" y="424" width="428" height="58" rx="5" fill="#101216" stroke="rgba(255,255,255,0.07)"/>
+    <text x="648" y="449" fill="#F2F4F8" font-weight="600">01. StandardScaler + 80:20 Stratification</text>
+    <text x="648" y="469" fill="#9DA5B4">Pandas &amp; NumPy preprocessing pipeline</text>
+
+    <rect x="628" y="496" width="428" height="58" rx="5" fill="#101216" stroke="rgba(255,255,255,0.07)"/>
+    <text x="648" y="521" fill="#F2F4F8" font-weight="600">02. RandomForestClassifier</text>
+    <text x="648" y="541" fill="#9DA5B4">GridSearchCV 5-fold cross-validation tuning</text>
+
+    <rect x="628" y="568" width="428" height="52" rx="5" fill="rgba(99,124,255,0.1)" stroke="rgba(99,124,255,0.35)"/>
+    <text x="648" y="599" fill="#8EA2FF" font-weight="600">Status: Validated Classification &amp; EDA Study</text>
+  </g>
+</svg>

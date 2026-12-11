@@ -1,166 +1,130 @@
 import React from 'react';
-import { 
-  Briefcase, 
-  Award, 
-  CheckCircle2, 
-  Trophy, 
-  Cpu, 
-  Terminal, 
-  Sparkles,
-  Palette
-} from 'lucide-react';
-import { experienceData, certificationsData } from '../data/portfolioData';
-import { sound } from '../utils/sound';
-import PopUpCard from './PopUpCard';
+import {
+  experienceData,
+  educationData,
+  certificationsData,
+} from '../data/portfolioData';
 import AnimatedSection from './AnimatedSection';
-
-const CERT_ICONS = {
-  Award,
-  Cpu,
-  Terminal,
-  Trophy,
-  Palette,
-  Sparkles
-};
+import ExperienceEnvironment from './environments/ExperienceEnvironment';
 
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="py-24 relative z-10 bg-transparent">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <AnimatedSection direction="pop" className="flex flex-col items-center text-center mb-16">
-          <span className="text-xs uppercase tracking-widest text-indigo-400 font-mono mb-2">
-            // Career & Experience
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Practical Experience & <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-300 to-teal-300">Milestones</span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 to-sky-400 rounded-full mb-4"></div>
-          <p className="text-slate-400 max-w-2xl text-sm sm:text-base font-light">
-            Hackathon engineering, mobile development internships, and core technical competencies.
+    <section id="experience" className="relative py-24 sm:py-32 border-b border-white/[0.08] overflow-hidden">
+      <ExperienceEnvironment />
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Header */}
+        <AnimatedSection className="mb-16 text-left">
+          <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-3">
+            04 / Journey
           </p>
+          <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#F2F4F8] tracking-tight">
+            Experience &amp; Education
+          </h2>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left: Professional Timeline with PopUpCard */}
-          <div className="lg:col-span-7">
-            <h3 className="text-xl font-bold text-white mb-8 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-indigo-400" />
-              Practical Experience & Hackathons
-            </h3>
-
-            <div className="relative pl-6 sm:pl-8 border-l-2 border-slate-800 flex flex-col gap-8">
-              {experienceData.map((exp, idx) => (
-                <div key={idx} className="relative group text-left">
-                  {/* Glowing Node */}
-                  <div className="absolute -left-[31px] sm:-left-[39px] top-4 w-4 h-4 rounded-full bg-indigo-600 border-4 border-[#0b0f19] group-hover:scale-125 group-hover:bg-sky-400 transition-all shadow-md shadow-indigo-600/40 z-20" />
-
-                  <PopUpCard index={idx} delay={idx * 0.12} glowColor="purple">
-                    <div className="relative group/exp p-7 rounded-3xl bg-gradient-to-b from-[#111628]/95 via-[#0e1322]/95 to-[#0b0f19]/98 border border-slate-800/80 hover:border-indigo-500/50 shadow-xl backdrop-blur-xl transition-[border-color,box-shadow] duration-300 overflow-hidden">
-                      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent pointer-events-none opacity-70 group-hover/exp:opacity-100 transition-opacity" />
-                      
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="px-3 py-1 rounded-full text-xs font-mono bg-indigo-950/60 text-indigo-300 border border-indigo-800/40">
-                          {exp.period}
-                        </span>
-                        <span className="text-xs font-mono text-sky-400 font-medium">
-                          {exp.type}
-                        </span>
-                      </div>
-
-                      <h4 className="text-lg sm:text-xl font-bold text-white mt-1 group-hover/exp:text-sky-300 transition-colors">
-                        {exp.role}
-                      </h4>
-
-                      <div className="text-sm font-medium text-indigo-300 mb-3.5">
-                        {exp.organization}
-                      </div>
-
-                      <p className="text-xs sm:text-sm text-slate-300 mb-5 leading-relaxed font-light">
-                        {exp.description}
-                      </p>
-
-                      <div className="space-y-2.5">
-                        {exp.bullets.map((bullet, bIdx) => (
-                          <div key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 font-light">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                            <span>{bullet}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                    </div>
-                  </PopUpCard>
+        {/* Experience & Education Rows with Large Year Typography */}
+        <div className="border-t border-white/[0.08]">
+          {experienceData.map((exp, idx) => (
+            <AnimatedSection key={idx} delay={idx * 0.05}>
+              <div className="py-10 sm:py-12 border-b border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start text-left">
+                <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
+                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
+                    {exp.period}
+                  </div>
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF] lg:mt-2 block">
+                    {exp.type}
+                  </span>
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Right: Certifications & Recognitions with PopUpCard */}
-          <div className="lg:col-span-5 flex flex-col gap-6 justify-start">
-            <div>
-              <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2">
-                <Award className="w-5 h-5 text-sky-400" />
-                Specialized Focus Areas & Accreditations
-              </h3>
+                <div className="lg:col-span-9 space-y-4">
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F2F4F8]">
+                      {exp.role}
+                    </h3>
+                    <p className="text-sm font-mono text-[#9DA5B4] mt-1">
+                      {exp.organization}
+                    </p>
+                  </div>
 
-              <div className="flex flex-col gap-4">
-                {certificationsData.map((cert, idx) => {
-                  const IconComp = CERT_ICONS[cert.icon] || Award;
-                  return (
-                    <PopUpCard key={idx} index={idx} delay={idx * 0.08} glowColor="cyan" className="w-full">
-                      <div 
-                        onMouseEnter={() => sound.hover()}
-                        className="relative group/cert p-5 rounded-2xl bg-gradient-to-b from-[#111628]/90 via-[#0e1322]/90 to-[#0b0f19]/95 border border-slate-800/80 hover:border-sky-400/50 shadow-md backdrop-blur-md transition-[border-color,box-shadow] duration-300 flex items-start gap-4 text-left overflow-hidden"
+                  <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed font-light max-w-3xl">
+                    {exp.description}
+                  </p>
+
+                  <ul className="space-y-2 pt-2">
+                    {exp.bullets.map((bullet, bIdx) => (
+                      <li
+                        key={bIdx}
+                        className="flex items-start gap-3 text-sm text-[#9DA5B4]"
                       >
-                        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-sky-400/30 to-transparent pointer-events-none opacity-60 group-hover/cert:opacity-100 transition-opacity" />
-
-                        <div className="p-3.5 rounded-xl bg-sky-950/40 border border-sky-800/40 text-sky-300 shrink-0 group-hover/cert:scale-110 transition-transform shadow-md">
-                          <IconComp className="w-5 h-5" />
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-                            <span>{cert.date}</span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-sky-950/60 text-sky-300 border border-sky-800/40">
-                              {cert.badge}
-                            </span>
-                          </div>
-
-                          <h4 className="text-sm font-bold text-white group-hover/cert:text-sky-300 transition-colors truncate sm:whitespace-normal">
-                            {cert.title}
-                          </h4>
-
-                          <p className="text-xs text-slate-400 mt-1 font-light">
-                            {cert.issuer}
-                          </p>
-                        </div>
-                      </div>
-                    </PopUpCard>
-                  );
-                })}
+                        <span
+                          aria-hidden="true"
+                          className="w-1.5 h-1.5 rounded-full bg-[#637CFF] mt-2 shrink-0"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
+            </AnimatedSection>
+          ))}
 
-            {/* Design & Engineering Philosophy Card */}
-            <PopUpCard delay={0.35} glowColor="purple" className="w-full">
-              <div className="relative group/phil p-7 rounded-3xl bg-gradient-to-b from-[#111628]/95 via-[#0e1322]/95 to-[#0b0f19]/98 border border-slate-800/80 hover:border-indigo-500/50 shadow-xl backdrop-blur-xl text-left overflow-hidden transition-[border-color,box-shadow] duration-300">
-                <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-indigo-400/40 to-transparent pointer-events-none opacity-70 group-hover/phil:opacity-100 transition-opacity" />
-                <h4 className="text-base font-bold text-white flex items-center gap-2.5 mb-2.5">
-                  <Trophy className="w-5 h-5 text-amber-400" />
-                  Dual-Discipline Engineering Standard
-                </h4>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light">
-                  "Artificial Intelligence provides predictive and analytical intelligence; intuitive GUI architecture delivers clarity and seamless user interaction."
-                </p>
+          {educationData.map((edu, idx) => (
+            <AnimatedSection key={idx} delay={0.1}>
+              <div className="py-10 sm:py-12 border-b border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start text-left">
+                <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
+                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
+                    {edu.period}
+                  </div>
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF] lg:mt-2 block">
+                    Education
+                  </span>
+                </div>
+
+                <div className="lg:col-span-9 space-y-3">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F2F4F8]">
+                    {edu.degree}
+                  </h3>
+                  <p className="text-sm font-mono text-[#9DA5B4]">
+                    {edu.institution}
+                  </p>
+                  <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed font-light max-w-3xl pt-1">
+                    {edu.details}
+                  </p>
+                </div>
               </div>
-            </PopUpCard>
-          </div>
-
+            </AnimatedSection>
+          ))}
         </div>
 
+        {/* Certifications & Achievements Editorial Strip */}
+        <AnimatedSection delay={0.12} className="pt-16 text-left">
+          <h3 className="text-xs font-mono uppercase tracking-widest text-[#9DA5B4] mb-8">
+            Certifications &amp; Recognitions
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.08]">
+            {certificationsData.map((cert, idx) => (
+              <div
+                key={idx}
+                className="p-6 border-r border-b border-white/[0.08] bg-[#101216]/50 hover:bg-[#101216] transition-colors flex flex-col justify-between gap-6"
+              >
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-[#637CFF] uppercase tracking-wider">
+                    {cert.badge}
+                  </span>
+                  <span className="text-[#5A6270]">{cert.date}</span>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#F2F4F8] leading-snug mb-1.5">
+                    {cert.title}
+                  </h4>
+                  <p className="text-xs text-[#9DA5B4]">{cert.issuer}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );

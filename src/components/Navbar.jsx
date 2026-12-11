@@ -1,12 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal, Volume2, VolumeX, ArrowUpRight, Search } from 'lucide-react';
-import { sound } from '../utils/sound';
+import { Menu, X, Command, Terminal, FileText } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
+const NAV_LINKS = [
+  { label: 'Home', href: '#hero', id: 'hero' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Expertise', href: '#skills', id: 'skills' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Journey', href: '#experience', id: 'experience' },
+  { label: 'Credentials', href: '#certificates', id: 'certificates' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
+];
+
+export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenResume }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
@@ -14,17 +22,13 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          setIsScrolled(window.scrollY > 30);
-
-          const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
-          for (const section of sections) {
-            const el = document.getElementById(section);
-            if (el) {
-              const rect = el.getBoundingClientRect();
-              if (rect.top <= 180 && rect.bottom >= 180) {
-                setActiveSection(section);
-                break;
-              }
+          setIsScrolled(window.scrollY > 24);
+          const scrollPosition = window.scrollY + 180;
+          for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
+            const el = document.getElementById(NAV_LINKS[i].id);
+            if (el && el.offsetTop <= scrollPosition) {
+              setActiveSection(NAV_LINKS[i].id);
+              break;
             }
           }
           ticking = false;
@@ -34,228 +38,151 @@ export default function Navbar({ onOpenTerminal, onOpenCommandPalette }) {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleSound = () => {
-    const state = sound.toggle();
-    setSoundEnabled(state);
-  };
-
-  const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Contact', href: '#contact' }
-  ];
-
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-[#0b0f19]/85 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-lg shadow-black/40' 
-          : 'bg-transparent py-5'
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
+        isScrolled
+          ? 'bg-[#08090B]/90 backdrop-blur-md border-b border-white/[0.08]'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo */}
-          <a 
-            href="#hero" 
-            onClick={() => sound.click()}
-            onMouseEnter={() => sound.hover()}
-            className="group flex items-center gap-3.5 cursor-pointer select-none"
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="h-16 flex items-center justify-between gap-4">
+          {/* Brand */}
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
           >
-            <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-sky-500 to-teal-400 p-[1.5px] shadow-md shadow-indigo-500/20 group-hover:shadow-indigo-500/40 transition-all duration-300 group-hover:scale-105">
-              <div className="w-full h-full bg-[#0e1322] rounded-[10px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-sky-300 text-sm tracking-wider">
-                {personalInfo.initials}
-              </div>
-            </div>
-            <div className="flex flex-col justify-center text-left min-w-0">
-              <span className="font-bold text-white text-base tracking-tight leading-tight group-hover:text-indigo-300 transition-colors whitespace-nowrap block">
-                {personalInfo.shortName}
-              </span>
-              <div className="flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-400 whitespace-nowrap mt-0.5 uppercase">
-                <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>AI &amp; GUI DESIGNER</span>
-              </div>
-            </div>
+            <span className="font-display font-bold text-sm tracking-wider text-[#F2F4F8] group-hover:text-[#637CFF] transition-colors">
+              {personalInfo.initials}
+            </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#0e1322]/80 backdrop-blur-lg px-4 py-1.5 rounded-full border border-slate-800 shadow-inner">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
               return (
                 <a
-                  key={link.label}
+                  key={link.id}
                   href={link.href}
-                  onClick={() => sound.click()}
-                  onMouseEnter={() => sound.hover()}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  className={`relative px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors ${
                     isActive
-                      ? 'text-white bg-indigo-600 shadow-sm shadow-indigo-500/30'
-                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                      ? 'text-[#F2F4F8]'
+                      : 'text-[#9DA5B4] hover:text-[#F2F4F8]'
+                  }`}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0.5 left-3.5 right-3.5 h-[1.5px] bg-[#637CFF]"
+                    />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Desktop Utility Controls */}
+          <div className="hidden md:flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.08] text-[11px] font-mono text-[#9DA5B4] hover:text-[#F2F4F8] transition-colors cursor-pointer"
+              title="Quick Navigation (Ctrl+K)"
+              aria-label="Open command palette"
+            >
+              <Command className="w-3 h-3" />
+              <span>K</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenTerminal}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.08] text-[11px] font-mono text-[#9DA5B4] hover:text-[#F2F4F8] transition-colors cursor-pointer"
+              title="Open Interactive Terminal"
+              aria-label="Open interactive terminal"
+            >
+              <Terminal className="w-3 h-3 text-[#637CFF]" />
+              <span>CLI</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.12] hover:border-[#637CFF]/60 text-[11px] font-mono uppercase tracking-wider text-[#F2F4F8] transition-colors cursor-pointer"
+            >
+              <FileText className="w-3 h-3 text-[#637CFF]" />
+              <span>Resume</span>
+            </button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2 bg-[#101216] border border-white/[0.08] text-[#9DA5B4] hover:text-[#F2F4F8] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden bg-[#08090B]/98 backdrop-blur-md border-b border-white/[0.08] px-5 py-5">
+          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`px-3 py-2.5 text-xs font-mono uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? 'bg-[#101216] text-[#F2F4F8] border-l-2 border-[#637CFF]'
+                      : 'text-[#9DA5B4] hover:text-[#F2F4F8]'
                   }`}
                 >
                   {link.label}
                 </a>
               );
             })}
-          </nav>
-
-          {/* Action Tools: Search, Sound, Terminal & CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Command Palette Trigger */}
-            <button
-              onClick={() => {
-                sound.click();
-                onOpenCommandPalette?.();
-              }}
-              onMouseEnter={() => sound.hover()}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111628] hover:bg-[#182038] border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition-all"
-              title="Search and Quick Actions"
-            >
-              <Search className="w-3.5 h-3.5 text-sky-400" />
-              <span className="text-slate-400">Search</span>
-              <kbd className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-900 text-slate-300 border border-slate-700">
-                ⌘K
-              </kbd>
-            </button>
-
-            {/* Terminal Trigger */}
-            <button
-              onClick={() => {
-                sound.click();
-                onOpenTerminal();
-              }}
-              onMouseEnter={() => sound.hover()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111628] hover:bg-[#182038] border border-slate-800 text-slate-300 hover:text-white text-xs font-mono transition-all"
-              title="Open Interactive Developer CLI"
-            >
-              <Terminal className="w-3.5 h-3.5 text-indigo-400" />
-              <span>CLI</span>
-            </button>
-
-            {/* Audio Toggle */}
-            <button
-              onClick={toggleSound}
-              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
-                soundEnabled 
-                  ? 'border-sky-400/60 text-sky-300 bg-sky-950/40 shadow-[0_0_12px_rgba(56,189,248,0.2)]' 
-                  : 'border-slate-800 text-slate-400 hover:text-slate-200 bg-slate-900/50'
-              }`}
-              title={soundEnabled ? "UI Audio Effects: Active (Click to Mute)" : "UI Audio Effects: Muted (Click to Enable)"}
-            >
-              {soundEnabled ? (
-                <>
-                  <Volume2 className="w-4 h-4 text-sky-400 shrink-0" />
-                  <div className="flex items-end gap-0.5 h-3">
-                    <span className="w-0.5 h-2 bg-sky-400 rounded-full animate-bounce" style={{ animationDuration: '0.6s' }} />
-                    <span className="w-0.5 h-3 bg-indigo-400 rounded-full animate-bounce" style={{ animationDuration: '0.8s', animationDelay: '0.15s' }} />
-                    <span className="w-0.5 h-1.5 bg-sky-400 rounded-full animate-bounce" style={{ animationDuration: '0.5s', animationDelay: '0.3s' }} />
-                  </div>
-                </>
-              ) : (
-                <VolumeX className="w-4 h-4" />
-              )}
-            </button>
-
-            {/* Contact CTA */}
-            <a
-              href="#contact"
-              onClick={() => sound.click()}
-              onMouseEnter={() => sound.hover()}
-              className="relative group overflow-hidden px-4 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/25 transition-all duration-300 hover:scale-[1.02]"
-            >
-              <span className="flex items-center gap-1.5">
-                Get In Touch
-                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={() => {
-                sound.click();
-                onOpenCommandPalette?.();
-              }}
-              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-sky-300"
-              title="Search"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => {
-                sound.click();
-                onOpenTerminal();
-              }}
-              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-indigo-300"
-              title="Terminal"
-            >
-              <Terminal className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => {
-                sound.click();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-              className="p-2 rounded-lg bg-[#111628] border border-slate-800 text-slate-300 hover:text-white"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-2xl bg-[#0e1322]/98 backdrop-blur-xl border border-slate-800 shadow-2xl flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => {
-                  sound.click();
-                  setMobileMenuOpen(false);
-                }}
-                className="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
+            <div className="pt-4 mt-2 border-t border-white/[0.08] flex items-center gap-2">
               <button
-                onClick={toggleSound}
-                className={`flex items-center gap-2 text-xs px-2.5 py-1 rounded-lg border transition-colors ${
-                  soundEnabled
-                    ? 'border-sky-500/50 text-sky-300 bg-sky-950/30'
-                    : 'border-slate-800 text-slate-400'
-                }`}
-              >
-                {soundEnabled ? <Volume2 className="w-4 h-4 text-sky-400" /> : <VolumeX className="w-4 h-4" />}
-                <span>UI Audio: {soundEnabled ? 'Active' : 'Muted'}</span>
-              </button>
-
-              <a
-                href="#contact"
+                type="button"
                 onClick={() => {
-                  sound.click();
                   setMobileMenuOpen(false);
+                  onOpenTerminal?.();
                 }}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs text-white font-medium"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#101216] border border-white/[0.08] text-xs font-mono text-[#F2F4F8] cursor-pointer"
               >
-                Contact
-              </a>
+                <Terminal className="w-3.5 h-3.5 text-[#637CFF]" />
+                <span>CLI</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenResume?.();
+                }}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#101216] border border-white/[0.08] text-xs font-mono text-[#F2F4F8] cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5 text-[#637CFF]" />
+                <span>Resume</span>
+              </button>
             </div>
-          </div>
-        )}
-      </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

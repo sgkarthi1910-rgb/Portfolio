@@ -2,8 +2,8 @@ export const personalInfo = {
   name: "Selva Guru Karthikeyan P",
   shortName: "Selva Guru",
   initials: "SGK",
-  title: "AI & Data Science Student • GUI & Graphics Designer",
-  tagline: "Artificial Intelligence & Data Science student and GUI / Graphics Designer. Building machine learning pipelines, mobile apps, and modern visual interfaces.",
+  title: "AI & Data Science Student · Discord Bot & Software Developer",
+  tagline: "I build practical machine learning pipelines, cross-platform mobile apps, and clean graphical interfaces that connect data-driven systems with thoughtful user experience.",
   location: "Tamil Nadu, India",
   timezone: "IST (UTC +5:30)",
   email: "sgkarthi1910@gmail.com",
@@ -12,69 +12,90 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/selva-guru-karthikeyan-409a43376",
   discord: "https://discord.com/users/1192870797191159829",
   twitter: "",
-  resumeUrl: "#contact",
   availableForHire: true,
-  status: "AI & Data Science Student • Open for Opportunities",
+  status: "Open for Internships & Opportunities",
   bio: [
-    "I am an Artificial Intelligence & Data Science student with a passionate focus on GUI and graphics design. I work across the spectrum of machine learning and modern user interface engineering.",
-    "My technical work spans building data science and machine learning pipelines in Python, creating cross-platform mobile apps with Flutter and React Native, and designing clean, intuitive graphical interfaces in Figma and Adobe Photoshop.",
-    "I strive to build functional, intelligent software that pairs computational models with aesthetically refined, user-friendly visual design."
+    "I am an Artificial Intelligence & Data Science undergraduate (2024–2028) with a strong focus on GUI architecture and graphics design. I enjoy working where machine learning meets everyday usability.",
+    "On the engineering side, I build data science and classification pipelines in Python, develop cross-platform mobile applications with Flutter and React Native, and ship full-stack web apps with React and TypeScript.",
+    "On the design side, I craft clean interfaces, component systems, and visual assets in Figma and Adobe Photoshop. My goal is to build software that is technically sound under the hood and effortless to use on the surface."
   ],
-  stats: [
-    { label: "Core Projects Built", value: "4", suffix: "" },
-    { label: "Technology Stacks", value: "10+", suffix: "" },
-    { label: "Hackathons & Sprints", value: "2+", suffix: "" },
-    { label: "Graduation Term", value: "2026", suffix: "" }
+  approach: "Start with the user problem and data reality, keep the architecture modular and type-safe, and iterate on visual hierarchy until every interaction feels deliberate.",
+  goals: "Seeking opportunities in AI/ML engineering, frontend or mobile development, and UI/UX design systems where I can contribute to real-world products.",
+  focusAreas: [
+    "Discord Bot Development (discord.py)",
+    "Machine Learning & Exploratory Data Analysis",
+    "GUI Architecture & Design Systems",
+    "Cross-Platform Mobile Apps (Flutter & React Native)",
+    "Modern Web Interfaces (React & TypeScript)"
   ]
 };
 
 export const skillsData = [
   {
-    category: "Artificial Intelligence & Machine Learning",
-    description: "Training machine learning models, exploratory data analysis, and predictive statistical pipelines in Python.",
+    category: "Programming Languages",
+    icon: "Terminal",
     skills: [
-      { name: "Python (NumPy, Pandas)", level: 92, icon: "Terminal", color: "#3776ab" },
-      { name: "Scikit-Learn (Classification/Regression)", level: 88, icon: "Cpu", color: "#f97316" },
-      { name: "Exploratory Data Analysis (EDA)", level: 90, icon: "Network", color: "#00b4d8" },
-      { name: "Random Forest & Model Tuning", level: 86, icon: "Zap", color: "#f59e0b" },
-      { name: "Data Preprocessing & StandardScaler", level: 88, icon: "CheckCircle", color: "#10b981" },
-      { name: "Matplotlib & Seaborn Visualization", level: 89, icon: "Sparkles", color: "#ec4899" }
+      { name: "Python", note: "Data Science & ML", icon: "Terminal" },
+      { name: "Kotlin", note: "Android & JVM", icon: "Code2" },
+      { name: "TypeScript", note: "Type-Safe Web & Mobile", icon: "FileCode" },
+      { name: "JavaScript", note: "ES6+ & Node.js", icon: "Code2" },
+      { name: "HTML5 & CSS3", note: "Semantic Markup & Layout", icon: "Layers" }
     ]
   },
   {
-    category: "GUI Architecture & Graphics Design",
-    description: "Crafting modern graphical user interfaces, design systems, visual assets, and responsive digital layouts.",
+    category: "Frontend Development",
+    icon: "Globe",
     skills: [
-      { name: "UI/UX Design & Wireframing", level: 92, icon: "Palette", color: "#f24e1e" },
-      { name: "Adobe Photoshop", level: 88, icon: "Layers", color: "#31a8ff" },
-      { name: "Figma & Interactive Prototyping", level: 90, icon: "Palette", color: "#a855f7" },
-      { name: "Visual Identity & Graphic Assets", level: 86, icon: "Sparkles", color: "#ec4899" },
-      { name: "Design Systems & Component Tokens", level: 88, icon: "Boxes", color: "#8b5cf6" },
-      { name: "Typography & Micro-Interactions", level: 90, icon: "Atom", color: "#06b6d4" }
+      { name: "React 19", note: "Component Architecture", icon: "Atom" },
+      { name: "Next.js", note: "Web Applications", icon: "Globe" },
+      { name: "Tailwind CSS", note: "Utility-First Styling", icon: "Palette" },
+      { name: "NativeWind", note: "Mobile Styling", icon: "Palette" }
     ]
   },
   {
-    category: "Mobile & Web Engineering",
-    description: "Developing cross-platform mobile applications and responsive frontend web applications.",
+    category: "Backend Development",
+    icon: "Server",
     skills: [
-      { name: "Flutter & Dart", level: 88, icon: "Globe", color: "#02569b" },
-      { name: "React Native & Expo", level: 90, icon: "Bot", color: "#61dafb" },
-      { name: "React 19 & Next.js", level: 90, icon: "Atom", color: "#38bdf8" },
-      { name: "TypeScript & JavaScript", level: 88, icon: "Terminal", color: "#3178c6" },
-      { name: "Tailwind CSS & NativeWind", level: 94, icon: "Palette", color: "#06b6d4" },
-      { name: "HTML5 & Modern CSS3", level: 92, icon: "Layers", color: "#e34f26" }
+      { name: "Node.js", note: "Server Runtime", icon: "Server" },
+      { name: "Firebase Auth", note: "User Authentication", icon: "ShieldCheck" },
+      { name: "Better Auth", note: "Session Management", icon: "ShieldCheck" }
     ]
   },
   {
-    category: "Backend, Database & Developer Tooling",
-    description: "Managing databases, authentication services, backend APIs, and version control workflows.",
+    category: "Database Technologies",
+    icon: "Database",
     skills: [
-      { name: "Firebase Auth & User Sessions", level: 88, icon: "Zap", color: "#ffca28" },
-      { name: "Cloud Firestore NoSQL Database", level: 86, icon: "Database", color: "#f58220" },
-      { name: "Firebase Cloud Storage", level: 85, icon: "HardDrive", color: "#ff9100" },
-      { name: "Node.js & Express Microservices", level: 84, icon: "Server", color: "#68a063" },
-      { name: "tRPC & End-to-End Type Safety", level: 82, icon: "Network", color: "#398ccb" },
-      { name: "Git, GitHub & Version Control", level: 90, icon: "GitBranch", color: "#f43f5e" }
+      { name: "Cloud Firestore", note: "Real-Time NoSQL", icon: "Database" },
+      { name: "MongoDB", note: "Document Storage", icon: "Database" },
+      { name: "Firebase Cloud Storage", note: "Media & Asset Storage", icon: "HardDrive" }
+    ]
+  },
+  {
+    category: "Frameworks and Libraries",
+    icon: "Boxes",
+    skills: [
+      { name: "Flutter", note: "Cross-Platform Mobile", icon: "Globe" },
+      { name: "React Native & Expo", note: "Mobile Apps & Expo AV", icon: "Bot" },
+      { name: "Scikit-Learn", note: "Classification & Tuning", icon: "Cpu" },
+      { name: "Pandas & NumPy", note: "Data Manipulation", icon: "Network" },
+      { name: "Matplotlib & Seaborn", note: "Data Visualization", icon: "Sparkles" }
+    ]
+  },
+  {
+    category: "Development Tools",
+    icon: "GitBranch",
+    skills: [
+      { name: "Git & GitHub", note: "Version Control", icon: "GitBranch" },
+      { name: "Discord Developer Portal", note: "Bot & App Integration", icon: "Bot" }
+    ]
+  },
+  {
+    category: "Other Technical Skills",
+    icon: "Cpu",
+    skills: [
+      { name: "Exploratory Data Analysis (EDA)", note: "Heatmaps & Distributions", icon: "Network" },
+      { name: "Design Systems & Tokens", note: "Typography & Consistency", icon: "Boxes" },
+      { name: "Visual Identity & Graphic Assets", note: "Brand & Interface Graphics", icon: "Sparkles" }
     ]
   }
 ];
@@ -89,7 +110,7 @@ export const projectsData = [
     fullDescription: "Developed for the Smart India Hackathon to assist farmers with accessible agricultural intelligence. Engineered with React Native, Expo, and NativeWind, featuring native Malayalam vernacular keyboard integration, audio voice note recording via Expo AV, camera-enabled leaf/crop condition diagnosis, and offline connectivity indicators.",
     technologies: ["React Native", "Expo", "TypeScript", "NativeWind", "Tailwind CSS", "Expo AV", "Lucide Icons"],
     metrics: "Multimodal Voice & Camera Assistant",
-    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1000&q=80",
+    image: "/projects/krishi-agro.jpg",
     demoUrl: "https://github.com/sgkarthi1910-rgb",
     githubUrl: "https://github.com/sgkarthi1910-rgb",
     highlights: [
@@ -108,7 +129,7 @@ export const projectsData = [
     fullDescription: "A full-stack platform built with React 19, TypeScript, and Express in a Turborepo monorepo. It features a resource-aware AI growth manager that plans marketing campaigns based on budget and skill constraints, coupled with an interactive community fundraising pitch portal, skill matching, and social media posting workflows.",
     technologies: ["React 19", "TypeScript", "Tailwind CSS", "TanStack Router", "Node.js", "Express", "tRPC", "Better Auth", "MongoDB", "Turborepo"],
     metrics: "Type-Safe Full-Stack Monorepo",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+    image: "/projects/ai-business.jpg",
     demoUrl: "https://github.com/sgkarthi1910-rgb",
     githubUrl: "https://github.com/sgkarthi1910-rgb",
     highlights: [
@@ -127,7 +148,7 @@ export const projectsData = [
     fullDescription: "An end-to-end data science study analyzing 11 physicochemical attributes (alcohol, volatile acidity, sulphates, etc.). Implements comprehensive exploratory data analysis (EDA) with correlation heatmaps, feature distribution plots, StandardScaler preprocessing, Random Forest classification, and hyperparameter tuning with GridSearchCV.",
     technologies: ["Python", "Scikit-Learn", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
     metrics: "Random Forest & GridSearchCV Tuning",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+    image: "/projects/wine-ml.jpg",
     demoUrl: "https://github.com/sgkarthi1910-rgb",
     githubUrl: "https://github.com/sgkarthi1910-rgb",
     highlights: [
@@ -135,6 +156,82 @@ export const projectsData = [
       "StandardScaler normalization with 80:20 train-test stratification",
       "Random Forest Classifier tuned via GridSearchCV cross-validation",
       "Feature importance evaluation identifying key chemical drivers of quality"
+    ]
+  },
+  {
+    id: "alpha-discord-bot",
+    title: "Alpha-bot — Modular Discord Administration & Automation Bot",
+    category: "Discord Bots & Automation",
+    badge: "Python · discord.py",
+    description: "A modular Python Discord administration bot built with discord.py and aiosqlite for online communities, featuring automated welcomes, scheduled announcements, redemption code tracking, moderation, and reward simulation.",
+    fullDescription: "Engineered in Python using discord.py 2.x, aiosqlite, aiohttp, and Pillow with a modular 7-cog architecture. Includes automated welcome/farewell embeds, SQLite-persisted scheduled announcements, redemption code tracking with auto-expiration, role-hierarchy moderation with audit logs, and a 90-pull pity probability simulator.",
+    technologies: ["Python", "discord.py", "aiosqlite", "aiohttp", "Pillow", "Docker"],
+    metrics: "7 Modular Cogs · SQLite Persistence",
+    image: "/projects/alpha-bot.jpg",
+    demoUrl: "https://github.com/sgkarthi1910-rgb/Alpha-bot",
+    githubUrl: "https://github.com/sgkarthi1910-rgb/Alpha-bot",
+    highlights: [
+      "Modular 7-cog architecture for administration, announcements, moderation, and community tools",
+      "Automated welcome/farewell embeds and SQLite-backed scheduled announcement dispatcher",
+      "Redemption code manager with automated expiration monitoring",
+      "Role-hierarchy moderation suite with audit logging and persistent SQLite state"
+    ]
+  },
+  {
+    id: "smp-discord-management-bot",
+    title: "SMP Server Management Discord Bot",
+    category: "Discord Bots & Automation",
+    badge: "Python · discord.py",
+    description: "A production-grade Discord management bot built with Python and discord.py featuring 600 functional commands, native TCP SLP/RakNet/Source RCON protocols, and an 8-tier staff hierarchy.",
+    fullDescription: "Built in Python 3.11+ using discord.py 2.x and Async SQLite (aiosqlite in WAL mode) for multiplayer server communities. Implements 600 functional slash and prefix commands across moderation, tickets, music, leveling, giveaways, and live server integration using native async TCP Server List Ping (SLP), RakNet UDP, and Source RCON protocols.",
+    technologies: ["Python", "discord.py", "aiosqlite", "aiohttp", "Source RCON", "TCP SLP / RakNet"],
+    metrics: "600 Commands · 8-Tier Hierarchy",
+    image: "/projects/minecraft-bot.jpg",
+    demoUrl: "https://github.com/sgkarthi1910-rgb/Minecraft_bot",
+    githubUrl: "https://github.com/sgkarthi1910-rgb/Minecraft_bot",
+    highlights: [
+      "600 functional commands organized into structured slash command groups and prefix dispatch",
+      "Native async TCP Server List Ping (SLP), RakNet UDP, and Source RCON protocol integration",
+      "8-level staff role hierarchy and security validation pipeline with persistent aiosqlite WAL storage",
+      "Automated unittest suite validating the command catalog, permissions, database backups, and protocols"
+    ]
+  },
+  {
+    id: "nova-desktop-assistant",
+    title: "NOVA — AI-Powered Universal Desktop Assistant for Windows",
+    category: "Desktop & AI",
+    badge: "Electron · React 19",
+    description: "A Spotlight-inspired AI desktop command center and whole-laptop file search engine for Windows built with Electron, React 19, TypeScript, and local SQLite indexing.",
+    fullDescription: "An Electron (v44) and React 19 desktop assistant toggled globally via Alt+Space. Indexes authorized Windows folders into a persistent local SQLite (sql.js) database for instant metadata and document content search (.pdf, .docx, .xlsx, .csv, code), paired with safe natural-language computer control featuring diff previews, Recycle Bin deletion, and one-click undo backups.",
+    technologies: ["Electron", "React 19", "TypeScript", "Tailwind CSS", "SQLite (sql.js)", "Vitest"],
+    metrics: "Alt+Space Spotlight · Local SQLite Index",
+    image: "/projects/nova-assistant.jpg",
+    demoUrl: "https://github.com/sgkarthi1910-rgb",
+    githubUrl: "https://github.com/sgkarthi1910-rgb",
+    highlights: [
+      "Global Alt+Space Spotlight-style floating AI bar with voice-to-text input and live status feedback",
+      "Persistent local SQLite (sql.js) indexing with full content search across PDFs, Word, Excel, and code",
+      "Safety-first computer control with line-by-line diff previews, Recycle Bin deletion, and automatic backups",
+      "Modular AI layer supporting offline heuristic planning alongside OpenAI, Gemini, Claude, Groq, and Ollama"
+    ]
+  },
+  {
+    id: "community-telemetry-android-app",
+    title: "Multiplayer Server Telemetry & Community Android App",
+    category: "Mobile & Web Apps",
+    badge: "Kotlin · Jetpack Compose",
+    description: "A Kotlin and Jetpack Compose community Android app featuring live TCP server telemetry, active player roster, Discord member counts, and store packs.",
+    fullDescription: "A Kotlin and Jetpack Compose Android application (v1.7) paired with a Node.js backend and server plugin webhook integration. Retrieves live server status, latency, and MOTD via native TCP Server List Ping (SLP) and receives authoritative player playtime and leaderboard stats through a secured webhook.",
+    technologies: ["Kotlin", "Jetpack Compose", "Android SDK", "Node.js", "TCP SLP", "Firebase"],
+    metrics: "Android APK v1.7 · Live Server Telemetry",
+    image: "/projects/mc-app.jpg",
+    demoUrl: "https://github.com/sgkarthi1910-rgb/MC-App",
+    githubUrl: "https://github.com/sgkarthi1910-rgb/MC-App",
+    highlights: [
+      "Native Android application built with Kotlin, Jetpack Compose, and Google Services",
+      "Real-time server status, player count, latency, and MOTD via native TCP Server List Ping (SLP)",
+      "Secured plugin webhook endpoint for playtime rewards and leaderboard synchronization",
+      "Live Discord member counts, active player roster, and Discord-linked store packs"
     ]
   },
   {
@@ -146,7 +243,7 @@ export const projectsData = [
     fullDescription: "Built with Flutter and Dart, connecting directly to Google Firebase backend services. Provides user login and signup flows with Firebase Auth, live reactive synchronization of student directory records using Cloud Firestore, and cloud asset storage for student profile media.",
     technologies: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "Firebase Storage", "Provider"],
     metrics: "Real-Time Cloud Synchronization",
-    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+    image: "/projects/student-app.jpg",
     demoUrl: "https://github.com/sgkarthi1910-rgb",
     githubUrl: "https://github.com/sgkarthi1910-rgb",
     highlights: [
@@ -160,10 +257,22 @@ export const projectsData = [
 
 export const experienceData = [
   {
+    role: "Discord Bot Developer",
+    organization: "Community & Server Automation Bots (Python / discord.py)",
+    period: "2025 – 2026",
+    type: "Specialization",
+    description: "Architected and shipped production-grade Discord administration and community automation bots using Python, discord.py 2.x, and Async SQLite (aiosqlite).",
+    bullets: [
+      "Engineered a 600-command server management bot with an 8-tier staff hierarchy and native TCP SLP, RakNet UDP, and Source RCON protocols.",
+      "Built Alpha-bot with 7 modular cogs for automated welcome/farewell embeds, SQLite-persisted scheduled announcements, redemption code tracking, and role-hierarchy moderation.",
+      "Implemented persistent WAL-mode SQLite storage, automated unittest suites, and Docker / low-RAM deployment configurations."
+    ]
+  },
+  {
     role: "Mobile & AI Application Developer",
     organization: "Smart India Hackathon (SIH) Project",
     period: "2024",
-    type: "Hackathon Project",
+    type: "Hackathon",
     description: "Developed 'Krishi AgroAssist', an agricultural AI assistant mobile app empowering farmers with vernacular multimodal interaction.",
     bullets: [
       "Engineered an interactive mobile interface using React Native, Expo, and NativeWind with vernacular keyboard support (Malayalam).",
@@ -175,7 +284,7 @@ export const experienceData = [
     role: "Flutter & Mobile App Development Intern",
     organization: "Student Management & Cloud System",
     period: "2024",
-    type: "Practical Internship",
+    type: "Internship",
     description: "Built and architected a cross-platform student record management and authentication mobile application.",
     bullets: [
       "Integrated Firebase Authentication with robust email-based user verification and state persistence.",
@@ -188,8 +297,8 @@ export const experienceData = [
 export const educationData = [
   {
     degree: "Bachelor of Technology (B.Tech) in Artificial Intelligence & Data Science",
-    institution: "Engineering College • Tamil Nadu, India",
-    period: "2022 - 2026",
+    institution: "Engineering College · Tamil Nadu, India",
+    period: "2024 – 2028",
     details: "Core Coursework: Artificial Intelligence, Data Science, Machine Learning, Data Structures & Algorithms, Database Management Systems, and Human-Computer Interaction (HCI) / GUI Design."
   }
 ];
@@ -199,29 +308,29 @@ export const certificationsData = [
     title: "Smart India Hackathon (SIH) Project Developer",
     issuer: "Ministry of Education & AICTE",
     date: "2024",
-    badge: "Hackathon",
+    badge: "Achievement",
     icon: "Sparkles"
   },
   {
     title: "Machine Learning & Exploratory Data Analysis with Python",
     issuer: "Scikit-Learn, Pandas & Seaborn Pipeline",
     date: "2024",
-    badge: "Data Science",
+    badge: "Certification",
     icon: "Terminal"
   },
   {
     title: "Cross-Platform Mobile App Development (Flutter & Firebase)",
     issuer: "Dart, Cloud Firestore & Firebase Auth",
     date: "2024",
-    badge: "Mobile Dev",
+    badge: "Certification",
     icon: "Cpu"
   },
   {
-    title: "GUI & Graphics Design Systems",
-    issuer: "UI/UX, Layout Architecture & Typography",
-    date: "2024",
-    badge: "GUI Design",
-    icon: "Palette"
+    title: "Discord Bot Developer",
+    issuer: "Python, discord.py, aiosqlite & Slash Commands",
+    date: "2026",
+    badge: "Specialization",
+    icon: "Bot"
   }
 ];
 
@@ -229,44 +338,35 @@ export const terminalCommands = {
   help: [
     "Developer CLI Command Deck:",
     "  about        - View Profile (Selva Guru Karthikeyan P)",
-    "  skills       - View Machine Learning, Mobile & GUI Design Stacks",
-    "  projects     - List Real Work (SIH, AI Assistant, ML Pipeline, Flutter)",
+    "  skills       - View Technical Skills",
+    "  projects     - List Projects",
     "  contact      - Contact & Communication Channels",
-    "  ml           - Query Machine Learning & Data Science Pipeline Details",
-    "  gui          - View UI/UX Design System Tokens & Specifications",
-    "  sudo hire    - Direct Opportunity Invitation",
+    "  education    - Academic Background",
     "  clear        - Clear Terminal Output"
-  ],
-  ml: [
-    "DATA SCIENCE & ML ARCHITECTURE: SCIKIT-LEARN & PYTHON",
-    "Model: RandomForestClassifier (n_estimators=100)",
-    "Preprocessing: StandardScaler Normalization (80:20 Train-Test)",
-    "Optimization: GridSearchCV with 5-Fold Cross-Validation",
-    "Status: Validated & Operational • Exported Heatmaps & Importance Metrics"
-  ],
-  gui: [
-    "PROFESSIONAL DESIGN SYSTEM SPECIFICATIONS:",
-    "Primary: #6366f1 (Indigo) • Secondary: #38bdf8 (Sky Cyan)",
-    "Background: #0b0f19 (Slate Navy Dark) • Typography: Inter / JetBrains Mono",
-    "Design Principles: 60 FPS Micro-interactions, Accessible Hierarchy, Clean Contrast"
   ],
   about: [
     "Selva Guru Karthikeyan P",
-    "Role: Artificial Intelligence & Data Science Student | GUI & Graphics Designer",
+    "Role: AI & Data Science Student | Discord Bot & Software Developer",
     "Location: Tamil Nadu, India",
-    "Focus: Building practical machine learning pipelines, mobile apps, and modern visual GUI interfaces."
+    "Focus: Machine learning pipelines, mobile apps, and modern visual interfaces."
   ],
   skills: [
-    "AI / Data Science : Python, Scikit-Learn, Pandas, NumPy, Matplotlib, Seaborn",
-    "Mobile & Web     : Flutter, Dart, React Native, Expo, React 19, TypeScript, Tailwind CSS",
-    "GUI & Graphics   : Adobe Photoshop, Figma, Layout Design, Typography, Design Systems",
-    "Backend & Cloud  : Firebase (Auth/Firestore/Storage), Node.js, Express, tRPC, MongoDB"
+    "Languages  : Python, Kotlin, TypeScript, JavaScript, HTML5, CSS3",
+    "Frontend   : React 19, Next.js, Tailwind CSS, NativeWind",
+    "Backend    : Node.js, Firebase Auth, Better Auth",
+    "Databases  : Cloud Firestore, MongoDB, Firebase Storage",
+    "Frameworks : Flutter, React Native, Expo, Scikit-Learn, Pandas, NumPy",
+    "Tools      : Git, GitHub, Discord Developer Portal"
   ],
   projects: [
     "1. Krishi AgroAssist  - Multilingual Agricultural AI Assistant (SIH)",
-    "2. AI Ad & Fund Suite - AI Marketing & Fundraising Platform (React 19 / tRPC)",
+    "2. AI Ad & Fund Suite - AI Marketing & Fundraising Platform (React 19)",
     "3. Wine Quality ML    - Machine Learning Classification & EDA Pipeline (Python)",
-    "4. Student Manager    - Flutter & Firebase Mobile Record Management App"
+    "4. Alpha-bot          - Modular Discord Administration Bot (discord.py)",
+    "5. SMP Server Bot     - 600-Command Server Management Bot (discord.py)",
+    "6. NOVA Assistant     - AI-Powered Windows Desktop Assistant (Electron)",
+    "7. Server Companion   - Community Telemetry Android App (Kotlin / Compose)",
+    "8. Student Manager    - Flutter & Firebase Mobile Record Management App"
   ],
   contact: [
     "Email    : sgkarthi1910@gmail.com",
@@ -275,21 +375,9 @@ export const terminalCommands = {
     "GitHub   : github.com/sgkarthi1910-rgb",
     "Location : Tamil Nadu, India (IST UTC+5:30)"
   ],
-  socials: [
-    "GitHub   : https://github.com/sgkarthi1910-rgb",
-    "LinkedIn : https://www.linkedin.com/in/selva-guru-karthikeyan-409a43376",
-    "Discord  : https://discord.com/users/1192870797191159829"
-  ],
   education: [
     "Degree     : B.Tech in Artificial Intelligence & Data Science",
-    "Status     : Undergraduate Student",
-    "Location   : Tamil Nadu, India",
-    "Period     : 2022 - 2026"
-  ],
-  "sudo hire": [
-    "ACCESS GRANTED.",
-    "Candidate: Selva Guru Karthikeyan P",
-    "Domain: AI & Data Science + GUI & Graphics Designer",
-    "Action: Click 'Get In Touch' or email directly at sgkarthi1910@gmail.com to connect!"
+    "Status     : Undergraduate Student (2024 - 2028)",
+    "Location   : Tamil Nadu, India"
   ]
 };

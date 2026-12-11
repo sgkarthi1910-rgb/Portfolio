@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <rect width="1200" height="750" fill="#08090B"/>
+  <defs>
+    <pattern id="ng" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="nglow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#637CFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#08090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#ng)"/>
+  <rect width="1200" height="750" fill="url(#nglow)"/>
+
+  <!-- Spotlight Floating Command Bar -->
+  <rect x="130" y="96" width="940" height="558" rx="14" fill="#101216" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+  <!-- Search Input Row -->
+  <rect x="158" y="126" width="884" height="68" rx="10" fill="#0B0D10" stroke="rgba(99,124,255,0.45)" stroke-width="1.5"/>
+  <circle cx="200" cy="160" r="14" fill="rgba(99,124,255,0.22)" stroke="#637CFF" stroke-width="1.5"/>
+  <circle cx="200" cy="160" r="5" fill="#637CFF"/>
+  <text x="234" y="166" fill="#F2F4F8" font-family="sans-serif" font-size="18">Search files, launch VS Code, or run safe action...</text>
+  <rect x="920" y="144" width="100" height="32" rx="6" fill="#101216" stroke="rgba(255,255,255,0.12)"/>
+  <text x="970" y="165" text-anchor="middle" fill="#9DA5B4" font-family="monospace" font-size="12">ALT + SPACE</text>
+
+  <!-- Two Columns Below Search -->
+  <!-- Left: Indexed File Search -->
+  <rect x="158" y="218" width="430" height="404" rx="8" fill="#0B0D10" stroke="rgba(255,255,255,0.08)"/>
+  <text x="184" y="254" fill="#637CFF" font-family="monospace" font-size="12" letter-spacing="1.5">LOCAL SQLITE (SQL.JS) INDEX</text>
+
+  <g font-family="monospace" font-size="13">
+    <rect x="184" y="276" width="378" height="56" rx="5" fill="rgba(99,124,255,0.1)" stroke="rgba(99,124,255,0.35)"/>
+    <text x="204" y="301" fill="#F2F4F8" font-weight="600">Full Content &amp; Metadata Search</text>
+    <text x="204" y="321" fill="#9DA5B4" font-size="11">.pdf · .docx · .xlsx · .csv · .json · .py</text>
+
+    <rect x="184" y="346" width="378" height="56" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+    <text x="204" y="371" fill="#F2F4F8" font-weight="600">Windows App Launcher</text>
+    <text x="204" y="391" fill="#9DA5B4" font-size="11">VS Code (code &lt;path&gt;) · Explorer · Settings</text>
+
+    <rect x="184" y="416" width="378" height="56" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+    <text x="204" y="441" fill="#F2F4F8" font-weight="600">Voice-to-Text Command Input</text>
+    <text x="204" y="461" fill="#9DA5B4" font-size="11">One-click mic + live NOVA orb feedback</text>
+
+    <rect x="184" y="486" width="378" height="56" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+    <text x="204" y="511" fill="#F2F4F8" font-weight="600">Modular AI Provider Layer</text>
+    <text x="204" y="531" fill="#9DA5B4" font-size="11">Offline Heuristic · OpenAI · Gemini · Claude · Ollama</text>
+  </g>
+  <text x="184" y="592" fill="#5A6270" font-family="monospace" font-size="11">SHELL: ELECTRON V44 · REACT 19 · TYPESCRIPT</text>
+
+  <!-- Right: Safety Diff & Undo Layer -->
+  <rect x="612" y="218" width="430" height="404" rx="8" fill="#0B0D10" stroke="rgba(255,255,255,0.08)"/>
+  <text x="638" y="254" fill="#34D399" font-family="monospace" font-size="12" letter-spacing="1.5">SAFETY &amp; DIFF PREVIEW ENGINE</text>
+
+  <rect x="638" y="276" width="378" height="142" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+  <text x="656" y="304" fill="#9DA5B4" font-family="monospace" font-size="12">--- a/config.json</text>
+  <text x="656" y="324" fill="#9DA5B4" font-family="monospace" font-size="12">+++ b/config.json</text>
+  <text x="656" y="352" fill="#F87171" font-family="monospace" font-size="12">-  "readOnlyMode": false</text>
+  <text x="656" y="374" fill="#34D399" font-family="monospace" font-size="12">+  "readOnlyMode": true</text>
+  <text x="656" y="400" fill="#5A6270" font-family="monospace" font-size="11">Backup saved: ~/.nova/backups/</text>
+
+  <g font-family="monospace" font-size="12">
+    <rect x="638" y="434" width="378" height="48" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+    <text x="656" y="463" fill="#D1D5DB">✓ Recycle Bin Safe Deletion</text>
+
+    <rect x="638" y="494" width="378" height="48" rx="5" fill="#101216" stroke="rgba(255,255,255,0.06)"/>
+    <text x="656" y="523" fill="#D1D5DB">✓ Protected System Path Guard</text>
+
+    <rect x="638" y="554" width="378" height="48" rx="5" fill="rgba(99,124,255,0.1)" stroke="rgba(99,124,255,0.3)"/>
+    <text x="656" y="583" fill="#8EA2FF">✓ Verified with Vitest Acceptance Suite</text>
+  </g>
+</svg>

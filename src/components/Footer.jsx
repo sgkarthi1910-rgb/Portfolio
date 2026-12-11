@@ -1,120 +1,74 @@
 import React from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon, DiscordIcon } from './Icons';
+import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { sound } from '../utils/sound';
+import Magnetic from './Magnetic';
 
 export default function Footer() {
   const scrollToTop = () => {
-    sound.click();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="relative z-10 border-t border-slate-800 bg-[#080b14] pt-14 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
-          
-          {/* Logo & Identity */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-400 p-[1.5px]">
-              <div className="w-full h-full bg-[#0e1322] rounded-[10px] flex items-center justify-center font-bold text-white text-sm">
-                {personalInfo.initials}
-              </div>
-            </div>
-            <div className="text-left">
-              <h3 className="font-bold text-white text-base">
-                {personalInfo.name}
-              </h3>
-              <p className="text-xs text-indigo-400 font-mono">
-                {personalInfo.title}
-              </p>
-            </div>
+    <footer className="border-t border-white/[0.08] bg-[#08090B] py-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 pb-10 border-b border-white/[0.08]">
+          <div className="text-left space-y-2 max-w-md">
+            <p className="font-display text-lg font-semibold text-[#F2F4F8]">
+              {personalInfo.name}
+            </p>
+            <p className="text-xs font-mono text-[#9DA5B4]">
+              Designed &amp; engineered with precision in {personalInfo.location}.
+            </p>
           </div>
 
-          {/* Nav links */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-medium">
-            <a href="#about" onClick={() => sound.click()} className="hover:text-sky-300 transition-colors">About</a>
-            <a href="#skills" onClick={() => sound.click()} className="hover:text-sky-300 transition-colors">Skills</a>
-            <a href="#projects" onClick={() => sound.click()} className="hover:text-sky-300 transition-colors">Projects</a>
-            <a href="#experience" onClick={() => sound.click()} className="hover:text-sky-300 transition-colors">Experience</a>
-            <a href="#contact" onClick={() => sound.click()} className="hover:text-sky-300 transition-colors">Contact</a>
-          </div>
-
-          {/* Socials & Scroll to Top */}
-          <div className="flex items-center gap-3">
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sound.click()}
-              className="p-2.5 rounded-lg bg-[#111628] text-slate-400 hover:text-white hover:bg-indigo-950/40 border border-slate-800 transition-all"
-              aria-label="GitHub"
+          <div className="flex flex-wrap items-center gap-8">
+            <nav
+              aria-label="Footer Navigation"
+              className="flex flex-wrap items-center gap-5 text-xs font-mono uppercase tracking-wider text-[#9DA5B4]"
             >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sound.click()}
-              className="p-2.5 rounded-lg bg-[#111628] text-slate-400 hover:text-white hover:bg-sky-950/40 border border-slate-800 transition-all"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={personalInfo.discord}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => sound.click()}
-              className="p-2.5 rounded-lg bg-[#111628] text-slate-400 hover:text-white hover:bg-indigo-950/40 border border-slate-800 transition-all"
-              aria-label="Discord"
-            >
-              <DiscordIcon className="w-4 h-4" />
-            </a>
-            {personalInfo.twitter && (
-              <a
-                href={personalInfo.twitter}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => sound.click()}
-                className="p-2.5 rounded-lg bg-[#111628] text-slate-400 hover:text-white hover:bg-sky-950/40 border border-slate-800 transition-all"
-                aria-label="Twitter"
-              >
-                <TwitterIcon className="w-4 h-4" />
+              <a href="#hero" className="hover:text-[#F2F4F8] transition-colors">
+                Home
               </a>
-            )}
-            <a
-              href={`mailto:${personalInfo.email}`}
-              onClick={() => sound.click()}
-              className="p-2.5 rounded-lg bg-[#111628] text-slate-400 hover:text-white hover:bg-sky-950/40 border border-slate-800 transition-all"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-            <button
-              onClick={scrollToTop}
-              className="p-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white hover:scale-110 transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
-              title="Return to Top"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
-          </div>
+              <a href="#about" className="hover:text-[#F2F4F8] transition-colors">
+                About
+              </a>
+              <a href="#skills" className="hover:text-[#F2F4F8] transition-colors">
+                Expertise
+              </a>
+              <a href="#projects" className="hover:text-[#F2F4F8] transition-colors">
+                Projects
+              </a>
+              <a href="#experience" className="hover:text-[#F2F4F8] transition-colors">
+                Journey
+              </a>
+              <a href="#certificates" className="hover:text-[#F2F4F8] transition-colors">
+                Credentials
+              </a>
+              <a href="#contact" className="hover:text-[#F2F4F8] transition-colors">
+                Contact
+              </a>
+            </nav>
 
+            <Magnetic>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Back to top"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#101216] border border-white/[0.12] hover:border-[#637CFF] text-xs font-mono uppercase tracking-wider text-[#F2F4F8] transition-colors cursor-pointer"
+              >
+                <span>Top</span>
+                <ArrowUp className="w-3.5 h-3.5 text-[#637CFF]" />
+              </button>
+            </Magnetic>
+          </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-mono gap-4">
-          <div>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-[#5A6270]">
+          <span>
             &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-          </div>
-          <div className="flex items-center gap-1.5 text-slate-400">
-            <span>Artificial Intelligence & Data Science • Modern GUI Design • Tamil Nadu, India</span>
-          </div>
+          </span>
+          <span>AI &amp; DATA SCIENCE · DISCORD BOT DEVELOPMENT</span>
         </div>
-
       </div>
     </footer>
   );

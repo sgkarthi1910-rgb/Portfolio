@@ -1,92 +1,113 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --bg-primary: #08090B;
+    --bg-surface: #101216;
+    --bg-elevated: #15181E;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --accent: #637CFF;
+    --accent-hover: #7D93FF;
+    --text-primary: #F2F4F8;
+    --text-secondary: #9DA5B4;
+    --text-muted: #5A6270;
+  }
+
   html {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5rem;
   }
 
-  /* Desktop smooth scrolling for mouse pointers */
-  @media (hover: hover) and (pointer: fine) {
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 
-  /* Buttery native momentum scrolling on mobile touch screens */
-  @media (pointer: coarse) {
-    html {
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-    }
-  }
-  
   body {
-    @apply bg-[#0b0f19] text-slate-100 antialiased selection:bg-indigo-600 selection:text-white;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
   }
 }
 
-/* Custom scrollbar */
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090d17;
+  background: #08090B;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e2638;
-  border-radius: 4px;
+  background: #1D2129;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #637CFF;
 }
 
-/* Professional Glassmorphism & Surface Helpers */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-panel-hover:hover {
-  border-color: rgba(99, 102, 241, 0.4);
-  box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.15);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #38bdf8 50%, #34d399 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-text-indigo {
-  background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-text-amber {
-  background: linear-gradient(135deg, #fbbf24 0%, #f43f5e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
+/* Print only the Resume Modal content when printing */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.5in;
   }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
 
-.animate-pulse-glow {
-  animation: pulseGlow 6s infinite ease-in-out;
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .resume-modal-backdrop {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  .resume-modal-shell {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .resume-modal-toolbar {
+    display: none !important;
+  }
+
+  .resume-printable {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .resume-printable * {
+    color: #111111 !important;
+    border-color: #d1d5db !important;
+  }
 }

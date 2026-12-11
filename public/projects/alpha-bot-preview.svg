@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" fill="none">
+  <rect width="1200" height="750" fill="#08090B"/>
+  <!-- Subtle Grid -->
+  <defs>
+    <pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="72%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#637CFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#08090B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Window Frame -->
+  <rect x="84" y="72" width="1032" height="606" rx="10" fill="#101216" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <rect x="84" y="72" width="1032" height="48" rx="10" fill="#0D0F13"/>
+  <line x1="84" y1="120" x2="1116" y2="120" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+  <!-- Window Controls & Title -->
+  <circle cx="116" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="136" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="156" cy="96" r="5.5" fill="rgba(255,255,255,0.18)"/>
+  <text x="190" y="101" fill="#9DA5B4" font-family="monospace" font-size="14" letter-spacing="1.5">ALPHA-BOT // DISCORD.PY + AIOSQLITE</text>
+  <rect x="978" y="84" width="114" height="24" rx="4" fill="rgba(99,124,255,0.14)" stroke="rgba(99,124,255,0.4)" stroke-width="1"/>
+  <text x="1035" y="100" text-anchor="middle" fill="#8EA2FF" font-family="monospace" font-size="11" font-weight="600">7 COGS ACTIVE</text>
+
+  <!-- Left Sidebar: Cog Architecture -->
+  <rect x="84" y="120" width="276" height="558" fill="#0B0D10"/>
+  <line x1="360" y1="120" x2="360" y2="678" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="114" y="160" fill="#5A6270" font-family="monospace" font-size="12" letter-spacing="2">EXTENSION COGS</text>
+
+  <!-- Cog Items -->
+  <g font-family="monospace" font-size="14">
+    <rect x="108" y="182" width="228" height="42" rx="4" fill="rgba(99,124,255,0.12)" stroke="rgba(99,124,255,0.45)" stroke-width="1"/>
+    <circle cx="128" cy="203" r="4" fill="#637CFF"/>
+    <text x="144" y="208" fill="#F2F4F8">cogs/genshin.py</text>
+
+    <rect x="108" y="236" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="257" r="4" fill="#34D399"/>
+    <text x="144" y="262" fill="#D1D5DB">cogs/moderation.py</text>
+
+    <rect x="108" y="290" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="311" r="4" fill="#34D399"/>
+    <text x="144" y="316" fill="#D1D5DB">cogs/announcements.py</text>
+
+    <rect x="108" y="344" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="365" r="4" fill="#34D399"/>
+    <text x="144" y="370" fill="#D1D5DB">cogs/redeem.py</text>
+
+    <rect x="108" y="398" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="419" r="4" fill="#34D399"/>
+    <text x="144" y="424" fill="#D1D5DB">cogs/welcome.py</text>
+
+    <rect x="108" y="452" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="473" r="4" fill="#34D399"/>
+    <text x="144" y="478" fill="#D1D5DB">cogs/builds.py</text>
+
+    <rect x="108" y="506" width="228" height="42" rx="4" fill="#101216" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <circle cx="128" cy="527" r="4" fill="#34D399"/>
+    <text x="144" y="532" fill="#D1D5DB">cogs/admin.py</text>
+  </g>
+
+  <text x="114" y="616" fill="#5A6270" font-family="monospace" font-size="12">STORAGE: AIOSQLITE</text>
+  <text x="114" y="638" fill="#9DA5B4" font-family="monospace" font-size="12">CONTAINER: DOCKER</text>
+
+  <!-- Right Panel: Simulated Discord Rich Embeds -->
+  <text x="404" y="160" fill="#5A6270" font-family="monospace" font-size="12" letter-spacing="2">SLASH COMMAND DISPATCH &amp; EMBED ENGINE</text>
+
+  <!-- Embed 1: /genshin wish -->
+  <rect x="404" y="182" width="668" height="196" rx="6" fill="#0B0D10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="404" y="182" width="4" height="196" fill="#637CFF"/>
+  <text x="432" y="218" fill="#637CFF" font-family="monospace" font-size="13" font-weight="600">/genshin wish · /genshin profile</text>
+  <text x="432" y="250" fill="#F2F4F8" font-family="sans-serif" font-size="22" font-weight="700">Genshin Impact Community &amp; Wishing Engine</text>
+  <text x="432" y="284" fill="#9DA5B4" font-family="sans-serif" font-size="15">Authentic 5★ / 4★ / 3★ wish simulator with 90-pull hard pity</text>
+  <text x="432" y="308" fill="#9DA5B4" font-family="sans-serif" font-size="15">persisted per user in SQLite, plus Adventurer Handbook cards.</text>
+  <rect x="432" y="330" width="166" height="28" rx="4" fill="#101216" stroke="rgba(255,255,255,0.08)"/>
+  <text x="515" y="349" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="12">90-PULL HARD PITY</text>
+  <rect x="612" y="330" width="176" height="28" rx="4" fill="#101216" stroke="rgba(255,255,255,0.08)"/>
+  <text x="700" y="349" text-anchor="middle" fill="#D1D5DB" font-family="monospace" font-size="12">SQLITE PERSISTENCE</text>
+
+  <!-- Embed 2 & 3 Bottom Row -->
+  <rect x="404" y="402" width="322" height="236" rx="6" fill="#0B0D10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="404" y="402" width="4" height="236" fill="#34D399"/>
+  <text x="428" y="438" fill="#34D399" font-family="monospace" font-size="12">/redeem · /announce</text>
+  <text x="428" y="470" fill="#F2F4F8" font-family="sans-serif" font-size="18" font-weight="700">Primogem Code &amp; Scheduler</text>
+  <text x="428" y="502" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Auto-expiration monitor</text>
+  <text x="428" y="528" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Direct HoYoverse gift links</text>
+  <text x="428" y="554" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Persistent 30s dispatcher</text>
+  <text x="428" y="608" fill="#5A6270" font-family="monospace" font-size="12">STATUS: SCHEDULED</text>
+
+  <rect x="750" y="402" width="322" height="236" rx="6" fill="#0B0D10" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="750" y="402" width="4" height="236" fill="#F59E0B"/>
+  <text x="774" y="438" fill="#F59E0B" font-family="monospace" font-size="12">/mod · /welcome</text>
+  <text x="774" y="470" fill="#F2F4F8" font-family="sans-serif" font-size="18" font-weight="700">Hierarchy Moderation</text>
+  <text x="774" y="502" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Role-hierarchy enforcement</text>
+  <text x="774" y="528" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Warn, timeout, kick, ban</text>
+  <text x="774" y="554" fill="#9DA5B4" font-family="sans-serif" font-size="14">• Rich welcome &amp; audit logs</text>
+  <text x="774" y="608" fill="#5A6270" font-family="monospace" font-size="12">TESTS: UNITTEST SUITE</text>
+</svg>
