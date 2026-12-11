@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Command, Terminal, FileText } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -89,7 +90,7 @@ export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenRes
           </nav>
 
           {/* Desktop Utility Controls */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <button
               type="button"
               onClick={onOpenCommandPalette}
@@ -122,67 +123,87 @@ export default function Navbar({ onOpenCommandPalette, onOpenTerminal, onOpenRes
             </button>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2 bg-[#101216] border border-white/[0.08] text-[#9DA5B4] hover:text-[#F2F4F8] transition-colors cursor-pointer"
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Quick Resume + Menu Toggle */}
+          <div className="lg:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-md bg-[#101216] border border-white/[0.12] text-[11px] font-mono uppercase tracking-wider text-[#F2F4F8] active:scale-[0.98] transition-all cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#637CFF]" />
+              <span>Resume</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md bg-[#101216] border border-white/[0.08] text-[#9DA5B4] hover:text-[#F2F4F8] transition-colors cursor-pointer"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#08090B]/98 backdrop-blur-md border-b border-white/[0.08] px-5 py-5">
-          <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-3 py-2.5 text-xs font-mono uppercase tracking-wider transition-colors ${
-                    isActive
-                      ? 'bg-[#101216] text-[#F2F4F8] border-l-2 border-[#637CFF]'
-                      : 'text-[#9DA5B4] hover:text-[#F2F4F8]'
-                  }`}
+      {/* Smooth Mobile Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden bg-[#08090B]/98 backdrop-blur-md border-b border-white/[0.08]"
+          >
+            <nav aria-label="Mobile Navigation" className="px-5 py-4 flex flex-col space-y-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`min-h-[44px] px-3.5 rounded-md flex items-center justify-between text-xs font-mono uppercase tracking-wider transition-colors ${
+                      isActive
+                        ? 'bg-[#101216] text-[#F2F4F8] border-l-2 border-[#637CFF]'
+                        : 'text-[#9DA5B4] hover:text-[#F2F4F8] active:bg-[#101216]/60'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#637CFF]" />}
+                  </a>
+                );
+              })}
+              <div className="pt-3 mt-2 border-t border-white/[0.08] grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenTerminal?.();
+                  }}
+                  className="min-h-[44px] rounded-md inline-flex items-center justify-center gap-1.5 px-3 bg-[#101216] border border-white/[0.08] text-xs font-mono text-[#F2F4F8] cursor-pointer"
                 >
-                  {link.label}
-                </a>
-              );
-            })}
-            <div className="pt-4 mt-2 border-t border-white/[0.08] flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenTerminal?.();
-                }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#101216] border border-white/[0.08] text-xs font-mono text-[#F2F4F8] cursor-pointer"
-              >
-                <Terminal className="w-3.5 h-3.5 text-[#637CFF]" />
-                <span>CLI</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResume?.();
-                }}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#101216] border border-white/[0.08] text-xs font-mono text-[#F2F4F8] cursor-pointer"
-              >
-                <FileText className="w-3.5 h-3.5 text-[#637CFF]" />
-                <span>Resume</span>
-              </button>
-            </div>
-          </nav>
-        </div>
-      )}
+                  <Terminal className="w-3.5 h-3.5 text-[#637CFF]" />
+                  <span>CLI</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenResume?.();
+                  }}
+                  className="min-h-[44px] rounded-md inline-flex items-center justify-center gap-1.5 px-3 bg-[#637CFF] text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Resume</span>
+                </button>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

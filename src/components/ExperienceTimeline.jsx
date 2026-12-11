@@ -9,24 +9,24 @@ import ExperienceEnvironment from './environments/ExperienceEnvironment';
 
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="relative py-24 sm:py-32 border-b border-white/[0.08] overflow-hidden">
+    <section id="experience" className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden">
       <ExperienceEnvironment />
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Header */}
-        <AnimatedSection className="mb-16 text-left">
+        <AnimatedSection className="mb-10 lg:mb-16 text-left">
           <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-3">
             04 / Journey
           </p>
-          <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#F2F4F8] tracking-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F2F4F8] tracking-tight">
             Experience &amp; Education
           </h2>
         </AnimatedSection>
 
         {/* Experience & Education Rows with Large Year Typography */}
-        <div className="border-t border-white/[0.08]">
+        <div className="max-lg:space-y-4 lg:border-t lg:border-white/[0.08]">
           {experienceData.map((exp, idx) => (
             <AnimatedSection key={idx} delay={idx * 0.05}>
-              <div className="py-10 sm:py-12 border-b border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start text-left">
+              <div className="max-lg:p-5 max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:border max-lg:border-white/[0.08] lg:py-12 lg:border-b lg:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
                 <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
                   <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
                     {exp.period}
@@ -71,7 +71,7 @@ export default function ExperienceTimeline() {
 
           {educationData.map((edu, idx) => (
             <AnimatedSection key={idx} delay={0.1}>
-              <div className="py-10 sm:py-12 border-b border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start text-left">
+              <div className="max-lg:p-5 max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:border max-lg:border-white/[0.08] lg:py-12 lg:border-b lg:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
                 <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
                   <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
                     {edu.period}
@@ -98,16 +98,16 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Certifications & Achievements Editorial Strip */}
-        <AnimatedSection delay={0.12} className="pt-16 text-left">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-[#9DA5B4] mb-8">
+        <AnimatedSection delay={0.12} className="pt-12 lg:pt-16 text-left">
+          <h3 className="text-xs font-mono uppercase tracking-widest text-[#9DA5B4] mb-6 lg:mb-8">
             Certifications &amp; Recognitions
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.08]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-lg:gap-3 lg:border-t lg:border-l lg:border-white/[0.08]">
             {certificationsData.map((cert, idx) => (
               <div
                 key={idx}
-                className="p-6 border-r border-b border-white/[0.08] bg-[#101216]/50 hover:bg-[#101216] transition-colors flex flex-col justify-between gap-6"
+                className="p-5 lg:p-6 max-lg:rounded-lg border max-lg:border-white/[0.08] lg:border-0 lg:border-r lg:border-b lg:border-white/[0.08] bg-[#101216]/75 lg:bg-[#101216]/50 hover:bg-[#101216] transition-colors flex flex-col justify-between gap-4 lg:gap-6"
               >
                 <div className="flex items-center justify-between text-[11px] font-mono">
                   <span className="text-[#637CFF] uppercase tracking-wider">

@@ -122,7 +122,7 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative py-24 sm:py-32 border-b border-white/[0.08] overflow-hidden"
+      className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden"
     >
       <CertificatesEnvironment />
 
@@ -226,7 +226,7 @@ export default function Certificates() {
                         type="button"
                         data-cursor="INSPECT"
                         onClick={() => openModal(cert)}
-                        className="group relative w-full bg-[#0D0F13] border border-white/[0.1] hover:border-[#637CFF]/50 p-3 sm:p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
+                        className="group relative w-full bg-[#0D0F13] border border-white/[0.1] hover:border-[#637CFF]/50 max-lg:rounded-lg p-3 sm:p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
                         aria-label={`View ${cert.title} certificate`}
                       >
                         <div className="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#08090B]">
@@ -343,7 +343,7 @@ export default function Certificates() {
                     delay={Math.min(idx * 0.04, 0.2)}
                     className="h-full"
                   >
-                    <article className="h-full flex flex-col bg-[#101216] border border-white/[0.08] hover:border-white/[0.18] transition-colors text-left">
+                    <article className="h-full flex flex-col bg-[#101216] border border-white/[0.08] hover:border-white/[0.18] max-lg:rounded-lg overflow-hidden transition-colors text-left">
                       {/* Preserved Aspect Ratio Preview */}
                       <button
                         type="button"
@@ -509,7 +509,7 @@ export default function Certificates() {
                       )}
 
                       {filteredCertificates.length > 1 && (
-                        <div className="hidden sm:flex items-center gap-1 pl-2 ml-1 border-l border-white/[0.1]">
+                        <div className="flex items-center gap-1 pl-2 ml-1 border-l border-white/[0.1]">
                           <button
                             type="button"
                             onClick={() => stepModal(-1)}

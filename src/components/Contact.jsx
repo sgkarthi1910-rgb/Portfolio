@@ -61,21 +61,21 @@ export default function Contact({ onOpenTerminal }) {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="contact" className="relative py-16 sm:py-20 lg:py-32 overflow-hidden">
       <ContactEnvironment />
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Oversized Editorial Invitation */}
-        <AnimatedSection className="pb-16 border-b border-white/[0.08] text-left">
+        <AnimatedSection className="pb-10 lg:pb-16 border-b border-white/[0.08] text-left">
           <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-4">
             05 / Contact
           </p>
-          <h2 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-[clamp(2.25rem,6vw,5.25rem)] text-[#F2F4F8] uppercase max-w-4xl">
+          <h2 className="font-display font-bold tracking-[-0.03em] leading-[0.98] text-[clamp(2rem,6vw,5.25rem)] text-[#F2F4F8] uppercase max-w-4xl">
             Let&apos;s build something{' '}
             <span className="text-[#637CFF]">thoughtful.</span>
           </h2>
         </AnimatedSection>
 
-        <div className="pt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="pt-10 lg:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left: Direct Channels & Links */}
           <AnimatedSection delay={0.05} className="lg:col-span-5 text-left space-y-8">
             <p className="text-base text-[#9DA5B4] leading-relaxed font-light">
@@ -184,9 +184,9 @@ export default function Contact({ onOpenTerminal }) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-10 bg-[#101216] border border-white/[0.08] space-y-6"
+              className="p-5 sm:p-8 lg:p-10 bg-[#101216] border border-white/[0.08] max-lg:rounded-lg space-y-5 lg:space-y-6"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -202,7 +202,7 @@ export default function Contact({ onOpenTerminal }) {
                     onChange={handleChange}
                     placeholder="Your name"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] focus:border-[#637CFF] focus:outline-none text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
+                    className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] max-lg:rounded-md focus:border-[#637CFF] focus:outline-none text-base sm:text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
                   />
                   {errors.name && (
                     <p className="mt-1.5 text-xs font-mono text-rose-400">
@@ -226,7 +226,7 @@ export default function Contact({ onOpenTerminal }) {
                     onChange={handleChange}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] focus:border-[#637CFF] focus:outline-none text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
+                    className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] max-lg:rounded-md focus:border-[#637CFF] focus:outline-none text-base sm:text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
                   />
                   {errors.email && (
                     <p className="mt-1.5 text-xs font-mono text-rose-400">
@@ -250,7 +250,7 @@ export default function Contact({ onOpenTerminal }) {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Project inquiry, internship, or collaboration"
-                  className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] focus:border-[#637CFF] focus:outline-none text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
+                  className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] max-lg:rounded-md focus:border-[#637CFF] focus:outline-none text-base sm:text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
                 />
               </div>
 
@@ -269,7 +269,7 @@ export default function Contact({ onOpenTerminal }) {
                   onChange={handleChange}
                   placeholder="Tell me about what you are building..."
                   aria-invalid={Boolean(errors.message)}
-                  className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] focus:border-[#637CFF] focus:outline-none text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors resize-y"
+                  className="w-full px-3.5 py-3 bg-[#08090B] border border-white/[0.1] max-lg:rounded-md focus:border-[#637CFF] focus:outline-none text-base sm:text-sm text-[#F2F4F8] placeholder-[#5A6270] transition-colors resize-y"
                 />
                 {errors.message && (
                   <p className="mt-1.5 text-xs font-mono text-rose-400">
@@ -294,12 +294,12 @@ export default function Contact({ onOpenTerminal }) {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <Magnetic>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4 pt-2">
+                <Magnetic className="w-full sm:w-auto">
                   <button
                     type="submit"
                     disabled={status === 'sending'}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#637CFF] hover:bg-[#7D93FF] disabled:opacity-60 text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2.5 px-6 py-3 max-lg:rounded-md bg-[#637CFF] hover:bg-[#7D93FF] disabled:opacity-60 text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                     <ArrowUpRight className="w-4 h-4" />

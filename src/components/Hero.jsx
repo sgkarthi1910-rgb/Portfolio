@@ -22,7 +22,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100svh] flex flex-col justify-between pt-24 pb-8 border-b border-white/[0.08] overflow-hidden"
+      className="relative max-lg:min-h-0 max-lg:pt-20 max-lg:pb-10 lg:min-h-[100svh] flex flex-col justify-between pt-24 pb-8 border-b border-white/[0.08] overflow-hidden"
     >
       <HeroEnvironment />
 
@@ -47,14 +47,14 @@ export default function Hero() {
       </div>
 
       {/* Main Oversized Asymmetric Typography */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 my-auto py-10 sm:py-14">
-        <div className="mb-10 sm:mb-14 text-left">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 my-auto py-6 sm:py-10 lg:py-14">
+        <div className="mb-7 sm:mb-10 lg:mb-14 text-left">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h1 className="font-display font-bold tracking-[-0.035em] leading-[0.94] text-[clamp(2.75rem,8.5vw,7.25rem)] text-[#F2F4F8] uppercase">
+            <h1 className="font-display font-bold tracking-[-0.035em] leading-[0.96] lg:leading-[0.94] text-[clamp(2.1rem,8.8vw,7.25rem)] text-[#F2F4F8] uppercase">
               <span className="block">Selva Guru</span>
               <span className="block sm:pl-[8%] text-[#F2F4F8]">
                 Karthikeyan{' '}
@@ -76,7 +76,7 @@ export default function Hero() {
             <div
               ref={visualRef}
               onMouseMove={handleVisualMove}
-              className="relative h-52 sm:h-60 w-full bg-[#101216] border border-white/[0.08] overflow-hidden select-none"
+              className="relative h-40 sm:h-52 lg:h-60 w-full bg-[#101216] border border-white/[0.08] max-lg:rounded-lg overflow-hidden select-none"
             >
               {/* Hairline Coordinate Crosshairs */}
               <div
@@ -170,22 +170,22 @@ export default function Hero() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-6 pt-6 border-t border-white/[0.08]">
-              <div className="flex flex-wrap items-center gap-4">
-                <Magnetic>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-5 pt-5 lg:pt-6 border-t border-white/[0.08]">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4">
+                <Magnetic className="w-full sm:w-auto">
                   <a
                     href="#projects"
                     data-cursor="OPEN"
-                    className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#637CFF] hover:bg-[#7D93FF] text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                    className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2 px-4 sm:px-6 py-3 max-lg:rounded-md bg-[#637CFF] hover:bg-[#7D93FF] text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
                   >
                     <span>Explore Projects</span>
-                    <ArrowDownRight className="w-4 h-4" />
+                    <ArrowDownRight className="w-4 h-4 shrink-0" />
                   </a>
                 </Magnetic>
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#101216] hover:bg-[#15181E] border border-white/[0.12] text-[#F2F4F8] text-xs font-mono uppercase tracking-wider transition-colors"
+                  className="w-full sm:w-auto min-h-[44px] justify-center inline-flex items-center gap-2 px-4 sm:px-5 py-3 max-lg:rounded-md bg-[#101216] hover:bg-[#15181E] border border-white/[0.12] text-[#F2F4F8] text-xs font-mono uppercase tracking-wider transition-colors"
                 >
                   <span>Contact</span>
                 </a>

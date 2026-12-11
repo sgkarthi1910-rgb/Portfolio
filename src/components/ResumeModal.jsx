@@ -230,7 +230,18 @@ export default function ResumeModal({ isOpen, onClose }) {
 
             {/* Content Area: Embedded PDF or Selectable Formatted Text */}
             {viewMode !== 'text' ? (
-              <div className="flex-1 bg-[#08090B] min-h-[65vh] sm:min-h-[72vh]">
+              <div className="flex-1 bg-[#08090B] min-h-[60vh] sm:min-h-[72vh] flex flex-col">
+                <div className="sm:hidden px-4 py-2.5 bg-[#101216] border-b border-white/[0.08] text-[11px] font-mono text-[#9DA5B4]">
+                  Mobile tip: Tap <span className="text-[#F2F4F8]">Open in New Tab</span> or switch to{' '}
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('text')}
+                    className="text-[#637CFF] underline cursor-pointer"
+                  >
+                    Formatted Text
+                  </button>{' '}
+                  for crisp mobile reading.
+                </div>
                 <iframe
                   key={activePdfUrl}
                   src={`${activePdfUrl}#view=FitH`}
@@ -239,7 +250,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                       ? 'Selva Guru Karthikeyan P - ATS Resume PDF'
                       : 'Selva Guru Karthikeyan P - Visual Resume PDF'
                   }
-                  className="w-full h-[68vh] sm:h-[74vh] border-0"
+                  className="w-full flex-1 min-h-[58vh] sm:h-[74vh] border-0"
                 />
               </div>
             ) : (

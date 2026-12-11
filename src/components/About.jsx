@@ -7,7 +7,7 @@ export default function About() {
   const edu = educationData[0];
 
   return (
-    <section id="about" className="relative py-24 sm:py-32 border-b border-white/[0.08] overflow-hidden">
+    <section id="about" className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden">
       <AboutEnvironment />
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -23,22 +23,22 @@ export default function About() {
             </div>
 
             {/* Editorial Metadata Table */}
-            <dl className="border-t border-white/[0.08] text-xs">
-              <div className="py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-4">
+            <dl className="border-t border-white/[0.08] text-xs max-lg:border max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:px-4">
+              <div className="py-3.5 border-b border-white/[0.08] flex max-sm:flex-col max-sm:items-start max-sm:gap-1 items-center justify-between gap-4">
                 <dt className="font-mono uppercase tracking-wider text-[#5A6270]">Base</dt>
                 <dd className="text-[#F2F4F8] font-medium">{personalInfo.location}</dd>
               </div>
-              <div className="py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-4">
+              <div className="py-3.5 border-b border-white/[0.08] flex max-sm:flex-col max-sm:items-start max-sm:gap-1 items-center justify-between gap-4">
                 <dt className="font-mono uppercase tracking-wider text-[#5A6270]">Timezone</dt>
                 <dd className="font-mono text-[#9DA5B4]">{personalInfo.timezone}</dd>
               </div>
               {edu && (
-                <div className="py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-4">
+                <div className="py-3.5 border-b border-white/[0.08] flex max-sm:flex-col max-sm:items-start max-sm:gap-1 items-center justify-between gap-4">
                   <dt className="font-mono uppercase tracking-wider text-[#5A6270]">Degree</dt>
-                  <dd className="text-[#F2F4F8] text-right">B.Tech AI &amp; Data Science ({edu.period})</dd>
+                  <dd className="text-[#F2F4F8] sm:text-right">B.Tech AI &amp; Data Science ({edu.period})</dd>
                 </div>
               )}
-              <div className="py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-4">
+              <div className="py-3.5 lg:border-b border-white/[0.08] flex max-sm:flex-col max-sm:items-start max-sm:gap-1 items-center justify-between gap-4">
                 <dt className="font-mono uppercase tracking-wider text-[#5A6270]">Focus</dt>
                 <dd className="text-[#637CFF] font-mono">AI &amp; ML · Discord Bots · Mobile &amp; Web</dd>
               </div>
@@ -53,8 +53,8 @@ export default function About() {
               ))}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-white/[0.08]">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 pt-6 lg:pt-8 border-t border-white/[0.08]">
+              <div className="max-lg:p-4 max-lg:rounded-lg max-lg:bg-[#101216]/75 max-lg:border max-lg:border-white/[0.08]">
                 <h3 className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-2.5">
                   Approach
                 </h3>
@@ -62,7 +62,7 @@ export default function About() {
                   {personalInfo.approach}
                 </p>
               </div>
-              <div>
+              <div className="max-lg:p-4 max-lg:rounded-lg max-lg:bg-[#101216]/75 max-lg:border max-lg:border-white/[0.08]">
                 <h3 className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-2.5">
                   Direction
                 </h3>

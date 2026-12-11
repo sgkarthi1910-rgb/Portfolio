@@ -37,16 +37,16 @@ export default function Projects() {
       : projectsData.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32 border-b border-white/[0.08] overflow-hidden">
+    <section id="projects" className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden">
       <ProjectsEnvironment />
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
         {/* Section Header + Minimal Filter */}
-        <AnimatedSection className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/[0.08] text-left">
+        <AnimatedSection className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 pb-8 lg:pb-12 border-b border-white/[0.08] text-left">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-3">
               03 / Selected Work
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl font-bold text-[#F2F4F8] tracking-tight leading-none">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F2F4F8] tracking-tight leading-none">
               Project Gallery
             </h2>
           </div>
@@ -65,7 +65,7 @@ export default function Projects() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 max-lg:rounded-md text-[11px] sm:text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#637CFF] text-[#08090B] font-semibold'
                       : 'bg-[#101216] text-[#9DA5B4] hover:text-[#F2F4F8] border border-white/[0.08]'
@@ -79,14 +79,14 @@ export default function Projects() {
         </AnimatedSection>
 
         {/* Alternating Editorial Project Compositions */}
-        <div className="divide-y divide-white/[0.08]">
+        <div className="max-lg:pt-6 max-lg:space-y-6 lg:divide-y lg:divide-white/[0.08]">
           {visibleProjects.map((project, idx) => {
             const indexNumber = String(idx + 1).padStart(2, '0');
             const isReversed = idx % 2 === 1;
 
             return (
-              <AnimatedSection key={project.id} className="py-16 sm:py-24 text-left">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <AnimatedSection key={project.id} className="max-lg:p-4 sm:max-lg:p-6 max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:border max-lg:border-white/[0.08] lg:py-24 text-left">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                   {/* Image Preview Column */}
                   <div
                     className={`lg:col-span-7 ${
@@ -97,26 +97,26 @@ export default function Projects() {
                       type="button"
                       data-cursor="EXPLORE"
                       onClick={() => setActiveProject(project)}
-                      className="group relative block w-full aspect-[16/10] bg-[#101216] border border-white/[0.08] overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
+                      className="group relative block w-full aspect-[16/10] bg-[#101216] border border-white/[0.08] max-lg:rounded-md overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
                       aria-label={`Explore ${project.title}`}
                     >
                       <img
                         src={project.image}
                         alt={project.title}
                         loading="lazy"
-                        className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
+                        className="w-full h-full object-cover opacity-90 lg:opacity-80 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-500"
                       />
                     </button>
                   </div>
 
                   {/* Editorial Content Column */}
                   <div
-                    className={`lg:col-span-5 space-y-6 ${
+                    className={`lg:col-span-5 space-y-5 lg:space-y-6 ${
                       isReversed ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-4">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-[#5A6270]/60 leading-none">
+                    <div className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] pb-3 lg:pb-4">
+                      <span className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#5A6270]/60 leading-none">
                         {indexNumber}
                       </span>
                       <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF]">
@@ -125,7 +125,7 @@ export default function Projects() {
                     </div>
 
                     <div>
-                      <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F2F4F8] tracking-tight leading-snug mb-3">
+                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-[#F2F4F8] tracking-tight leading-snug mb-2.5 lg:mb-3">
                         {project.title}
                       </h3>
                       <p className="text-sm sm:text-base text-[#9DA5B4] leading-relaxed">
@@ -137,7 +137,7 @@ export default function Projects() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 bg-[#101216] border border-white/[0.08] text-[11px] font-mono text-[#D1D5DB]"
+                          className="px-2.5 py-1 max-lg:rounded bg-[#0B0D10] lg:bg-[#101216] border border-white/[0.08] text-[11px] font-mono text-[#D1D5DB]"
                         >
                           {tech}
                         </span>
@@ -150,7 +150,7 @@ export default function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#F2F4F8] hover:text-[#637CFF] transition-colors"
+                          className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#F2F4F8] hover:text-[#637CFF] transition-colors"
                         >
                           <GithubIcon className="w-3.5 h-3.5" />
                           <span>GitHub</span>
@@ -159,7 +159,7 @@ export default function Projects() {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#F2F4F8] hover:text-[#637CFF] transition-colors"
+                          className="min-h-[36px] inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#F2F4F8] hover:text-[#637CFF] transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Live Demo</span>
@@ -169,7 +169,7 @@ export default function Projects() {
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#637CFF] hover:text-[#7D93FF] transition-colors cursor-pointer"
+                        className="min-h-[36px] inline-flex items-center gap-1 text-xs font-mono uppercase tracking-wider text-[#637CFF] hover:text-[#7D93FF] transition-colors cursor-pointer"
                       >
                         <span>Explore</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
