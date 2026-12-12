@@ -64,3 +64,32 @@
 .animate-fadeIn {
   animation: fadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes editorialMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorialMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: drawLine 1.2s ease-out forwards;
+}

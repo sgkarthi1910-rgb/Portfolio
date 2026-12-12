@@ -19,12 +19,11 @@ import CertificatesEnvironment from './environments/CertificatesEnvironment';
 
 export default function Certificates() {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [sortOrder, setSortOrder] = useState('newest'); // 'newest' | 'oldest'
+  const [sortOrder, setSortOrder] = useState('newest');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCert, setActiveCert] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1);
 
-  // Only show categories that contain actual certificates
   const categories = useMemo(() => {
     const present = Array.from(new Set(certificatesData.map((c) => c.category)));
     return ['All', ...present];
@@ -69,7 +68,6 @@ export default function Certificates() {
     [useEditorialSplit, filteredCertificates]
   );
 
-  // Keyboard navigation & scroll lock for Lightbox Modal
   useEffect(() => {
     if (!activeCert) return;
     const originalOverflow = document.body.style.overflow;
@@ -122,36 +120,38 @@ export default function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden"
+      className="relative py-16 sm:py-20 lg:py-32 bg-[#080808] text-[#FFFFFF] overflow-hidden"
     >
       <CertificatesEnvironment />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Editorial Section Header */}
-        <AnimatedSection className="pb-12 border-b border-white/[0.08] text-left">
-          <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-3">
-            PROFESSIONAL DEVELOPMENT / CREDENTIAL ARCHIVE
-          </p>
+        <AnimatedSection className="pb-12 border-b border-white/[0.12] text-left">
+          <div className="flex items-baseline gap-4 mb-4">
+            <span className="px-2 py-1 bg-[#D2FF00] text-[#0C0C0D] font-display text-2xl sm:text-3xl font-bold leading-none">
+              05
+            </span>
+            <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#9A9DA6]">
+              Credential Archive &amp; Verification
+            </span>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#F2F4F8] tracking-tight uppercase leading-none">
-                Certifications &amp; Credentials
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#EAE6DF] tracking-[-0.03em] uppercase leading-none">
+                Certifications <span className="font-light text-[#9A9DA6]">&amp; Credentials</span>
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm sm:text-base text-[#9DA5B4] leading-relaxed font-light">
+              <p className="text-sm sm:text-base text-[#9A9DA6] leading-relaxed font-light">
                 A curated record of my learning journey, technical development, and professional achievements.
               </p>
             </div>
           </div>
         </AnimatedSection>
 
-        {/* Controls: Category Filter, Search & Sort */}
         <AnimatedSection
           delay={0.05}
           className="py-6 border-b border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
-          {/* Categories */}
           <div
             role="tablist"
             aria-label="Filter certificates by category"
@@ -168,8 +168,8 @@ export default function Certificates() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-[#637CFF] text-[#08090B] font-semibold'
-                      : 'bg-[#101216] text-[#9DA5B4] hover:text-[#F2F4F8] border border-white/[0.08]'
+                      ? 'bg-[#D2FF00] text-[#0C0C0D] font-semibold'
+                      : 'bg-[#131316] text-[#9A9DA6] hover:text-[#EAE6DF] border border-white/[0.12]'
                   }`}
                 >
                   {cat}
@@ -178,17 +178,16 @@ export default function Certificates() {
             })}
           </div>
 
-          {/* Search & Sort */}
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
             <div className="relative flex-1 sm:w-56">
-              <Search className="w-3.5 h-3.5 text-[#5A6270] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-[#62656E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title or issuer..."
                 aria-label="Search certificates by title or issuer"
-                className="w-full pl-8 pr-3 py-1.5 bg-[#101216] border border-white/[0.08] focus:border-[#637CFF] focus:outline-none text-xs font-mono text-[#F2F4F8] placeholder-[#5A6270] transition-colors"
+                className="w-full pl-8 pr-3 py-1.5 bg-[#131316] border border-white/[0.1] focus:border-[#D2FF00] focus:outline-none text-xs font-mono text-[#EAE6DF] placeholder-[#62656E] transition-colors"
               />
             </div>
 
@@ -197,16 +196,15 @@ export default function Certificates() {
               onClick={() =>
                 setSortOrder((prev) => (prev === 'newest' ? 'oldest' : 'newest'))
               }
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#101216] border border-white/[0.08] hover:border-white/[0.2] text-[11px] font-mono uppercase tracking-wider text-[#D1D5DB] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#131316] border border-white/[0.1] hover:border-[#D2FF00] text-[11px] font-mono uppercase tracking-wider text-[#EAE6DF] transition-colors cursor-pointer shrink-0"
               aria-label="Toggle issue date sort order"
             >
-              <ArrowUpDown className="w-3.5 h-3.5 text-[#637CFF]" />
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#D2FF00]" />
               <span>{sortOrder === 'newest' ? 'Newest First' : 'Oldest First'}</span>
             </button>
           </div>
         </AnimatedSection>
 
-        {/* Featured Editorial Entries (Asymmetric Larger Layout) */}
         {featuredCerts.length > 0 && (
           <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
             {featuredCerts.map((cert, idx) => {
@@ -216,7 +214,6 @@ export default function Certificates() {
               return (
                 <AnimatedSection key={cert.id} delay={idx * 0.04} className="py-12 sm:py-16">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
-                    {/* Certificate Preview Frame (Preserves aspect ratio, never crops) */}
                     <div
                       className={`lg:col-span-6 ${
                         reversed ? 'lg:order-2' : 'lg:order-1'
@@ -226,13 +223,13 @@ export default function Certificates() {
                         type="button"
                         data-cursor="INSPECT"
                         onClick={() => openModal(cert)}
-                        className="group relative w-full bg-[#0D0F13] border border-white/[0.1] hover:border-[#637CFF]/50 max-lg:rounded-lg p-3 sm:p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
+                        className="group relative w-full bg-[#131316] border border-white/[0.12] hover:border-[#D2FF00]/60 p-3 sm:p-4 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D2FF00]"
                         aria-label={`View ${cert.title} certificate`}
                       >
-                        <div className="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#08090B]">
+                        <div className="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#0C0C0D]">
                           {cert.fileType === 'pdf' ? (
-                            <div className="flex flex-col items-center gap-2 text-[#9DA5B4]">
-                              <FileText className="w-8 h-8 text-[#637CFF]" />
+                            <div className="flex flex-col items-center gap-2 text-[#9A9DA6]">
+                              <FileText className="w-8 h-8 text-[#D2FF00]" />
                               <span className="text-xs font-mono uppercase">PDF Credential</span>
                             </div>
                           ) : (
@@ -240,6 +237,7 @@ export default function Certificates() {
                               src={cert.fileUrl}
                               alt={`${cert.title} — ${cert.issuer}`}
                               loading="lazy"
+                              decoding="async"
                               className="max-w-full max-h-full object-contain group-hover:scale-[1.015] transition-transform duration-300"
                             />
                           )}
@@ -247,36 +245,35 @@ export default function Certificates() {
                       </button>
                     </div>
 
-                    {/* Metadata Column */}
                     <div
                       className={`lg:col-span-6 space-y-5 ${
                         reversed ? 'lg:order-1' : 'lg:order-2'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08] text-[11px] font-mono">
-                        <span className="text-[#637CFF] uppercase tracking-widest">
+                        <span className="text-[#D2FF00] uppercase tracking-widest">
                           {cert.category} · {cert.certificateType}
                         </span>
-                        <span className="text-[#9DA5B4]">{cert.displayDate}</span>
+                        <span className="text-[#9A9DA6]">{cert.displayDate}</span>
                       </div>
 
                       <div>
-                        <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#F2F4F8] tracking-tight mb-1.5">
+                        <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#EAE6DF] tracking-tight mb-1.5">
                           {cert.title}
                         </h3>
-                        <p className="text-sm font-mono text-[#9DA5B4]">{cert.issuer}</p>
+                        <p className="text-sm font-mono text-[#9A9DA6]">{cert.issuer}</p>
                       </div>
 
                       {cert.description && (
-                        <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed font-light">
+                        <p className="text-sm sm:text-base text-[#C4C8D0] leading-relaxed font-light">
                           {cert.description}
                         </p>
                       )}
 
                       {cert.credentialId && (
-                        <div className="text-xs font-mono text-[#9DA5B4]">
-                          <span className="text-[#5A6270] uppercase mr-2">Credential ID:</span>
-                          <span className="text-[#F2F4F8]">{cert.credentialId}</span>
+                        <div className="text-xs font-mono text-[#9A9DA6]">
+                          <span className="text-[#62656E] uppercase mr-2">Credential ID:</span>
+                          <span className="text-[#EAE6DF]">{cert.credentialId}</span>
                         </div>
                       )}
 
@@ -285,7 +282,7 @@ export default function Certificates() {
                           {cert.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="px-2.5 py-1 bg-[#101216] border border-white/[0.08] text-[11px] font-mono text-[#D1D5DB]"
+                              className="px-2.5 py-1 bg-[#131316] border border-white/[0.1] text-[11px] font-mono text-[#C4C8D0]"
                             >
                               {skill}
                             </span>
@@ -297,9 +294,9 @@ export default function Certificates() {
                         <button
                           type="button"
                           onClick={() => openModal(cert)}
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#101216] hover:bg-[#15181E] border border-white/[0.12] hover:border-[#637CFF] text-xs font-mono uppercase tracking-wider text-[#F2F4F8] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#131316] border border-white/[0.14] hover:border-[#D2FF00] text-xs font-mono uppercase tracking-wider text-[#EAE6DF] transition-colors cursor-pointer"
                         >
-                          <Maximize2 className="w-3.5 h-3.5 text-[#637CFF]" />
+                          <Maximize2 className="w-3.5 h-3.5 text-[#D2FF00]" />
                           <span>View Certificate</span>
                         </button>
 
@@ -308,7 +305,7 @@ export default function Certificates() {
                             href={cert.verificationUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#637CFF] hover:text-[#7D93FF] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#D2FF00] hover:underline"
                           >
                             <span>Verify Credential</span>
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -323,12 +320,11 @@ export default function Certificates() {
           </div>
         )}
 
-        {/* Archive Grid for Additional / Filtered Credentials */}
         {archiveCerts.length > 0 ? (
           <div className="pt-12">
             {useEditorialSplit && (
               <div className="flex items-center justify-between mb-8 text-left">
-                <h3 className="text-xs font-mono uppercase tracking-widest text-[#9DA5B4]">
+                <h3 className="text-xs font-mono uppercase tracking-widest text-[#9A9DA6]">
                   Additional Credentials ({archiveCerts.length})
                 </h3>
               </div>
@@ -343,19 +339,18 @@ export default function Certificates() {
                     delay={Math.min(idx * 0.04, 0.2)}
                     className="h-full"
                   >
-                    <article className="h-full flex flex-col bg-[#101216] border border-white/[0.08] hover:border-white/[0.18] max-lg:rounded-lg overflow-hidden transition-colors text-left">
-                      {/* Preserved Aspect Ratio Preview */}
+                    <article className="h-full flex flex-col bg-[#131316] border border-white/[0.1] hover:border-[#D2FF00]/50 overflow-hidden transition-colors text-left">
                       <button
                         type="button"
                         data-cursor="INSPECT"
                         onClick={() => openModal(cert)}
-                        className="group w-full bg-[#0A0C0F] border-b border-white/[0.08] p-3 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#637CFF]"
+                        className="group w-full bg-[#0C0C0D] border-b border-white/[0.08] p-3 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#D2FF00]"
                         aria-label={`View ${cert.title} certificate`}
                       >
-                        <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#08090B]">
+                        <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden bg-[#0C0C0D]">
                           {cert.fileType === 'pdf' ? (
-                            <div className="flex flex-col items-center gap-2 text-[#9DA5B4]">
-                              <FileText className="w-7 h-7 text-[#637CFF]" />
+                            <div className="flex flex-col items-center gap-2 text-[#9A9DA6]">
+                              <FileText className="w-7 h-7 text-[#D2FF00]" />
                               <span className="text-[11px] font-mono uppercase">PDF</span>
                             </div>
                           ) : (
@@ -363,32 +358,30 @@ export default function Certificates() {
                               src={cert.fileUrl}
                               alt={`${cert.title} — ${cert.issuer}`}
                               loading="lazy"
+                              decoding="async"
                               className="max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                             />
                           )}
                         </div>
                       </button>
 
-                      {/* Card Metadata */}
                       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                         <div className="space-y-2.5">
                           <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
-                            <span className="text-[#637CFF] uppercase tracking-wider">
+                            <span className="text-[#D2FF00] uppercase tracking-wider">
                               {cert.category}
                             </span>
-                            <span className="text-[#9DA5B4]">{cert.displayDate}</span>
+                            <span className="text-[#9A9DA6]">{cert.displayDate}</span>
                           </div>
 
-                          <h4 className="font-display text-lg font-semibold text-[#F2F4F8] leading-snug">
+                          <h4 className="font-display text-lg font-semibold text-[#EAE6DF] leading-snug">
                             {cert.title}
                           </h4>
 
-                          <p className="text-xs font-mono text-[#9DA5B4]">
-                            {cert.issuer}
-                          </p>
+                          <p className="text-xs font-mono text-[#9A9DA6]">{cert.issuer}</p>
 
                           {cert.credentialId && (
-                            <p className="text-[11px] font-mono text-[#5A6270] truncate">
+                            <p className="text-[11px] font-mono text-[#62656E] truncate">
                               ID: {cert.credentialId}
                             </p>
                           )}
@@ -398,7 +391,7 @@ export default function Certificates() {
                               {cert.skills.slice(0, 3).map((skill) => (
                                 <span
                                   key={skill}
-                                  className="px-2 py-0.5 bg-[#08090B] border border-white/[0.06] text-[10px] font-mono text-[#9DA5B4]"
+                                  className="px-2 py-0.5 bg-[#0C0C0D] border border-white/[0.08] text-[10px] font-mono text-[#9A9DA6]"
                                 >
                                   {skill}
                                 </span>
@@ -411,9 +404,9 @@ export default function Certificates() {
                           <button
                             type="button"
                             onClick={() => openModal(cert)}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#F2F4F8] hover:text-[#637CFF] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#EAE6DF] hover:text-[#D2FF00] transition-colors cursor-pointer"
                           >
-                            <Maximize2 className="w-3 h-3 text-[#637CFF]" />
+                            <Maximize2 className="w-3 h-3 text-[#D2FF00]" />
                             <span>View Certificate</span>
                           </button>
 
@@ -422,7 +415,7 @@ export default function Certificates() {
                               href={cert.verificationUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#637CFF] hover:text-[#7D93FF] transition-colors"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#D2FF00] hover:underline"
                             >
                               <span>Verify</span>
                               <ExternalLink className="w-3 h-3" />
@@ -439,7 +432,7 @@ export default function Certificates() {
         ) : (
           featuredCerts.length === 0 && (
             <div className="py-16 text-center border-b border-white/[0.08]">
-              <p className="text-sm font-mono text-[#9DA5B4]">
+              <p className="text-sm font-mono text-[#9A9DA6]">
                 No certificates match your current filter or search query.
               </p>
             </div>
@@ -447,7 +440,6 @@ export default function Certificates() {
         )}
       </div>
 
-      {/* Certificate Detail Lightbox Modal */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -469,15 +461,14 @@ export default function Certificates() {
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   onClick={(e) => e.stopPropagation()}
-                  className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#101216] border border-white/[0.14] text-left flex flex-col"
+                  className="w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-[#0C0C0D] border border-white/[0.16] text-left flex flex-col"
                 >
-                  {/* Modal Toolbar */}
-                  <div className="px-4 sm:px-6 py-3.5 border-b border-white/[0.08] bg-[#0B0D10] flex items-center justify-between gap-4 sticky top-0 z-20">
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#9DA5B4] min-w-0">
-                      <span className="text-[#637CFF] uppercase shrink-0">
+                  <div className="px-4 sm:px-6 py-3.5 border-b border-white/[0.1] bg-[#131316] flex items-center justify-between gap-4 sticky top-0 z-20">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-[#9A9DA6] min-w-0">
+                      <span className="text-[#D2FF00] uppercase shrink-0">
                         {activeCert.category}
                       </span>
-                      <span className="text-[#5A6270]">/</span>
+                      <span className="text-[#62656E]">/</span>
                       <span className="truncate">{activeCert.title}</span>
                     </div>
 
@@ -489,11 +480,11 @@ export default function Certificates() {
                             onClick={() => setZoomLevel((z) => Math.max(1, z - 0.5))}
                             disabled={zoomLevel <= 1}
                             aria-label="Zoom out certificate"
-                            className="p-1.5 bg-[#101216] border border-white/[0.1] disabled:opacity-40 text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#0C0C0D] border border-white/[0.12] disabled:opacity-40 text-[#EAE6DF] transition-colors cursor-pointer"
                           >
                             <ZoomOut className="w-3.5 h-3.5" />
                           </button>
-                          <span className="text-[11px] font-mono text-[#9DA5B4] w-10 text-center">
+                          <span className="text-[11px] font-mono text-[#9A9DA6] w-10 text-center">
                             {Math.round(zoomLevel * 100)}%
                           </span>
                           <button
@@ -501,7 +492,7 @@ export default function Certificates() {
                             onClick={() => setZoomLevel((z) => Math.min(2.5, z + 0.5))}
                             disabled={zoomLevel >= 2.5}
                             aria-label="Zoom in certificate"
-                            className="p-1.5 bg-[#101216] border border-white/[0.1] disabled:opacity-40 text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#0C0C0D] border border-white/[0.12] disabled:opacity-40 text-[#EAE6DF] transition-colors cursor-pointer"
                           >
                             <ZoomIn className="w-3.5 h-3.5" />
                           </button>
@@ -514,7 +505,7 @@ export default function Certificates() {
                             type="button"
                             onClick={() => stepModal(-1)}
                             aria-label="Previous certificate"
-                            className="p-1.5 bg-[#101216] border border-white/[0.1] text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#0C0C0D] border border-white/[0.12] text-[#EAE6DF] transition-colors cursor-pointer"
                           >
                             <ChevronLeft className="w-3.5 h-3.5" />
                           </button>
@@ -522,7 +513,7 @@ export default function Certificates() {
                             type="button"
                             onClick={() => stepModal(1)}
                             aria-label="Next certificate"
-                            className="p-1.5 bg-[#101216] border border-white/[0.1] text-[#D1D5DB] hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 bg-[#0C0C0D] border border-white/[0.12] text-[#EAE6DF] transition-colors cursor-pointer"
                           >
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
@@ -533,22 +524,20 @@ export default function Certificates() {
                         type="button"
                         onClick={() => setActiveCert(null)}
                         aria-label="Close certificate modal"
-                        className="p-1.5 bg-[#101216] border border-white/[0.12] hover:border-[#637CFF] text-[#F2F4F8] transition-colors cursor-pointer ml-1"
+                        className="p-1.5 bg-[#0C0C0D] border border-white/[0.14] hover:border-[#D2FF00] text-[#EAE6DF] transition-colors cursor-pointer ml-1"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
 
-                  {/* Modal Body: Preview + Metadata */}
                   <div className="grid grid-cols-1 lg:grid-cols-12">
-                    {/* Large Preview */}
-                    <div className="lg:col-span-7 bg-[#08090B] border-b lg:border-b-0 lg:border-r border-white/[0.08] p-4 sm:p-6 flex items-center justify-center overflow-auto min-h-[300px] sm:min-h-[420px]">
+                    <div className="lg:col-span-7 bg-[#0C0C0D] border-b lg:border-b-0 lg:border-r border-white/[0.1] p-4 sm:p-6 flex items-center justify-center overflow-auto min-h-[300px] sm:min-h-[420px]">
                       {activeCert.fileType === 'pdf' ? (
                         <iframe
                           src={activeCert.fileUrl}
                           title={activeCert.title}
-                          className="w-full h-[460px] border border-white/[0.08]"
+                          className="w-full h-[460px] border border-white/[0.1]"
                         />
                       ) : (
                         <div className="overflow-auto max-h-[65vh] w-full flex items-center justify-center">
@@ -565,39 +554,38 @@ export default function Certificates() {
                       )}
                     </div>
 
-                    {/* Structured Details */}
                     <div className="lg:col-span-5 p-6 sm:p-8 space-y-6">
                       <div>
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF] block mb-2">
+                        <span className="text-[11px] font-mono uppercase tracking-widest text-[#D2FF00] block mb-2">
                           {activeCert.certificateType}
                         </span>
                         <h3
                           id="certificate-modal-title"
-                          className="font-display text-xl sm:text-2xl font-bold text-[#F2F4F8] leading-snug"
+                          className="font-display text-xl sm:text-2xl font-bold text-[#EAE6DF] leading-snug"
                         >
                           {activeCert.title}
                         </h3>
                       </div>
 
-                      <dl className="border-t border-white/[0.08] text-xs">
+                      <dl className="border-t border-white/[0.1] text-xs">
                         <div className="py-3 border-b border-white/[0.08] flex justify-between gap-4">
-                          <dt className="font-mono uppercase text-[#5A6270]">Issuer</dt>
-                          <dd className="text-[#F2F4F8] text-right font-medium">
+                          <dt className="font-mono uppercase text-[#62656E]">Issuer</dt>
+                          <dd className="text-[#EAE6DF] text-right font-medium">
                             {activeCert.issuer}
                           </dd>
                         </div>
 
                         <div className="py-3 border-b border-white/[0.08] flex justify-between gap-4">
-                          <dt className="font-mono uppercase text-[#5A6270]">Issued</dt>
-                          <dd className="font-mono text-[#D1D5DB]">
+                          <dt className="font-mono uppercase text-[#62656E]">Issued</dt>
+                          <dd className="font-mono text-[#C4C8D0]">
                             {activeCert.displayDate}
                           </dd>
                         </div>
 
                         {activeCert.expirationDate && (
                           <div className="py-3 border-b border-white/[0.08] flex justify-between gap-4">
-                            <dt className="font-mono uppercase text-[#5A6270]">Expires</dt>
-                            <dd className="font-mono text-[#D1D5DB]">
+                            <dt className="font-mono uppercase text-[#62656E]">Expires</dt>
+                            <dd className="font-mono text-[#C4C8D0]">
                               {activeCert.expirationDate}
                             </dd>
                           </div>
@@ -605,10 +593,10 @@ export default function Certificates() {
 
                         {activeCert.credentialId && (
                           <div className="py-3 border-b border-white/[0.08] flex justify-between gap-4">
-                            <dt className="font-mono uppercase text-[#5A6270] shrink-0">
+                            <dt className="font-mono uppercase text-[#62656E] shrink-0">
                               Credential ID
                             </dt>
-                            <dd className="font-mono text-[#F2F4F8] text-right break-all">
+                            <dd className="font-mono text-[#EAE6DF] text-right break-all">
                               {activeCert.credentialId}
                             </dd>
                           </div>
@@ -616,21 +604,21 @@ export default function Certificates() {
                       </dl>
 
                       {activeCert.description && (
-                        <p className="text-sm text-[#D1D5DB] leading-relaxed font-light">
+                        <p className="text-sm text-[#C4C8D0] leading-relaxed font-light">
                           {activeCert.description}
                         </p>
                       )}
 
                       {activeCert.skills.length > 0 && (
                         <div>
-                          <h4 className="text-[11px] font-mono uppercase tracking-widest text-[#9DA5B4] mb-2.5">
+                          <h4 className="text-[11px] font-mono uppercase tracking-widest text-[#9A9DA6] mb-2.5">
                             Skills Acquired
                           </h4>
                           <div className="flex flex-wrap gap-1.5">
                             {activeCert.skills.map((skill) => (
                               <span
                                 key={skill}
-                                className="px-2.5 py-1 bg-[#08090B] border border-white/[0.08] text-[11px] font-mono text-[#D1D5DB]"
+                                className="px-2.5 py-1 bg-[#131316] border border-white/[0.1] text-[11px] font-mono text-[#C4C8D0]"
                               >
                                 {skill}
                               </span>
@@ -639,12 +627,12 @@ export default function Certificates() {
                         </div>
                       )}
 
-                      <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
+                      <div className="pt-4 border-t border-white/[0.1] flex flex-wrap items-center gap-3">
                         <a
                           href={activeCert.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#08090B] border border-white/[0.14] hover:border-white/[0.3] text-xs font-mono uppercase tracking-wider text-[#F2F4F8] transition-colors"
+                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#131316] border border-white/[0.14] hover:border-[#D2FF00] text-xs font-mono uppercase tracking-wider text-[#EAE6DF] transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Open Original</span>
@@ -655,7 +643,7 @@ export default function Certificates() {
                             href={activeCert.verificationUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-[#637CFF] hover:bg-[#7D93FF] text-[#08090B] text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-[#D2FF00] hover:bg-[#E0FF4D] text-[#0C0C0D] text-xs font-mono font-semibold uppercase tracking-wider transition-colors"
                           >
                             <span>Verify Credential</span>
                             <ExternalLink className="w-3.5 h-3.5" />

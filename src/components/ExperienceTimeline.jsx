@@ -5,48 +5,65 @@ import {
   certificationsData,
 } from '../data/portfolioData';
 import AnimatedSection from './AnimatedSection';
-import ExperienceEnvironment from './environments/ExperienceEnvironment';
 
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="relative py-16 sm:py-20 lg:py-32 border-b border-white/[0.08] overflow-hidden">
-      <ExperienceEnvironment />
+    <section
+      id="experience"
+      className="relative py-20 sm:py-28 lg:py-36 bg-[#F3F3F0] text-[#111111] overflow-hidden"
+    >
+      {/* Ghosted Timeline Year Watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 right-[-2%] sm:right-[4%] font-display font-bold text-[clamp(5.5rem,15vw,13rem)] leading-none tracking-tighter text-[#111111]/[0.04] select-none"
+      >
+        24—28
+      </div>
+
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Header */}
-        <AnimatedSection className="mb-10 lg:mb-16 text-left">
-          <p className="text-xs font-mono uppercase tracking-widest text-[#637CFF] mb-3">
-            04 / Journey
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F2F4F8] tracking-tight">
-            Experience &amp; Education
+        <AnimatedSection className="pb-8 lg:pb-12 mb-10 lg:mb-14 border-b border-[#111111]/15 text-left space-y-3">
+          <div className="flex items-baseline gap-4">
+            <span className="px-2 py-1 bg-[#D2FF00] text-[#111111] font-display text-2xl sm:text-3xl font-bold leading-none">
+              04
+            </span>
+            <span className="text-xs font-mono uppercase tracking-[0.22em] text-[#555555]">
+              Chronology &amp; Academic Track
+            </span>
+          </div>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-[#111111] tracking-[-0.03em] leading-none uppercase">
+            Experience <span className="font-light text-[#555555]">&amp; Education</span>
           </h2>
         </AnimatedSection>
 
-        {/* Experience & Education Rows with Large Year Typography */}
-        <div className="max-lg:space-y-4 lg:border-t lg:border-white/[0.08]">
+        <div className="relative border-l border-[#111111]/18 pl-6 sm:pl-10 space-y-12 lg:space-y-16">
           {experienceData.map((exp, idx) => (
-            <AnimatedSection key={idx} delay={idx * 0.05}>
-              <div className="max-lg:p-5 max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:border max-lg:border-white/[0.08] lg:py-12 lg:border-b lg:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
+            <AnimatedSection key={idx} delay={idx * 0.05} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[29px] sm:-left-[45px] top-2 w-2.5 h-2.5 bg-[#D2FF00] border border-[#111111]"
+              />
+
+              <div className="pb-12 lg:pb-14 border-b border-[#111111]/12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start text-left">
                 <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
+                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight">
                     {exp.period}
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF] lg:mt-2 block">
+                  <span className="inline-block px-2 py-0.5 bg-[#D2FF00] text-[#111111] text-[10px] font-mono font-bold uppercase tracking-widest lg:mt-2">
                     {exp.type}
                   </span>
                 </div>
 
                 <div className="lg:col-span-9 space-y-4">
                   <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F2F4F8]">
+                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#111111]">
                       {exp.role}
                     </h3>
-                    <p className="text-sm font-mono text-[#9DA5B4] mt-1">
+                    <p className="text-xs sm:text-sm font-mono text-[#555555] mt-1">
                       {exp.organization}
                     </p>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed font-light max-w-3xl">
+                  <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-normal max-w-3xl">
                     {exp.description}
                   </p>
 
@@ -54,12 +71,14 @@ export default function ExperienceTimeline() {
                     {exp.bullets.map((bullet, bIdx) => (
                       <li
                         key={bIdx}
-                        className="flex items-start gap-3 text-sm text-[#9DA5B4]"
+                        className="flex items-start gap-3 text-sm text-[#555555]"
                       >
                         <span
                           aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-[#637CFF] mt-2 shrink-0"
-                        />
+                          className="text-[10px] font-mono text-[#111111] font-bold mt-1 shrink-0"
+                        >
+                          —
+                        </span>
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -70,25 +89,30 @@ export default function ExperienceTimeline() {
           ))}
 
           {educationData.map((edu, idx) => (
-            <AnimatedSection key={idx} delay={0.1}>
-              <div className="max-lg:p-5 max-lg:rounded-lg max-lg:bg-[#101216]/80 max-lg:border max-lg:border-white/[0.08] lg:py-12 lg:border-b lg:border-white/[0.08] grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-start text-left">
+            <AnimatedSection key={idx} delay={0.1} className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[29px] sm:-left-[45px] top-2 w-2.5 h-2.5 bg-[#111111]"
+              />
+
+              <div className="pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start text-left">
                 <div className="lg:col-span-3 flex items-baseline justify-between lg:block">
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#5A6270] tracking-tight">
+                  <div className="font-display text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight">
                     {edu.period}
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[#637CFF] lg:mt-2 block">
+                  <span className="inline-block px-2 py-0.5 bg-[#D2FF00] text-[#111111] text-[10px] font-mono font-bold uppercase tracking-widest lg:mt-2">
                     Education
                   </span>
                 </div>
 
                 <div className="lg:col-span-9 space-y-3">
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F2F4F8]">
+                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#111111]">
                     {edu.degree}
                   </h3>
-                  <p className="text-sm font-mono text-[#9DA5B4]">
+                  <p className="text-xs sm:text-sm font-mono text-[#555555]">
                     {edu.institution}
                   </p>
-                  <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed font-light max-w-3xl pt-1">
+                  <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-normal max-w-3xl pt-1">
                     {edu.details}
                   </p>
                 </div>
@@ -97,29 +121,28 @@ export default function ExperienceTimeline() {
           ))}
         </div>
 
-        {/* Certifications & Achievements Editorial Strip */}
-        <AnimatedSection delay={0.12} className="pt-12 lg:pt-16 text-left">
-          <h3 className="text-xs font-mono uppercase tracking-widest text-[#9DA5B4] mb-6 lg:mb-8">
-            Certifications &amp; Recognitions
+        <AnimatedSection delay={0.12} className="pt-14 lg:pt-20 text-left">
+          <h3 className="text-xs font-mono uppercase tracking-widest text-[#555555] mb-6 lg:mb-8">
+            Selected Milestones &amp; Recognitions
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 max-lg:gap-3 lg:border-t lg:border-l lg:border-white/[0.08]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/[0.12]">
             {certificationsData.map((cert, idx) => (
               <div
                 key={idx}
-                className="p-5 lg:p-6 max-lg:rounded-lg border max-lg:border-white/[0.08] lg:border-0 lg:border-r lg:border-b lg:border-white/[0.08] bg-[#101216]/75 lg:bg-[#101216]/50 hover:bg-[#101216] transition-colors flex flex-col justify-between gap-4 lg:gap-6"
+                className="p-5 lg:p-6 border-r border-b border-white/[0.12] bg-[#080808] hover:bg-[#111111] transition-colors flex flex-col justify-between gap-4 lg:gap-6"
               >
                 <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#637CFF] uppercase tracking-wider">
+                  <span className="px-1.5 py-0.5 bg-[#D2FF00] text-[#080808] font-semibold uppercase tracking-wider">
                     {cert.badge}
                   </span>
-                  <span className="text-[#5A6270]">{cert.date}</span>
+                  <span className="text-[#A0A0A0]">{cert.date}</span>
                 </div>
                 <div>
-                  <h4 className="text-sm font-semibold text-[#F2F4F8] leading-snug mb-1.5">
+                  <h4 className="text-sm font-semibold text-[#FFFFFF] leading-snug mb-1.5">
                     {cert.title}
                   </h4>
-                  <p className="text-xs text-[#9DA5B4]">{cert.issuer}</p>
+                  <p className="text-xs text-[#A0A0A0]">{cert.issuer}</p>
                 </div>
               </div>
             ))}

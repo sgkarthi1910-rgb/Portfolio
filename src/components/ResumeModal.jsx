@@ -114,17 +114,17 @@ export default function ResumeModal({ isOpen, onClose }) {
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="resume-modal-shell relative w-full max-w-5xl max-h-[92vh] bg-[#101216] border border-white/[0.14] flex flex-col overflow-hidden text-left"
+            className="resume-modal-shell relative w-full max-w-5xl max-h-[92vh] bg-[#080808] border border-white/[0.14] flex flex-col overflow-hidden text-left"
           >
             {/* Top Header & Actions */}
-            <div className="resume-modal-toolbar flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#0B0D10] border-b border-white/[0.08]">
+            <div className="resume-modal-toolbar flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#080808] border-b border-white/[0.1]">
               <div className="flex items-center gap-3">
-                <FileText className="w-4 h-4 text-[#637CFF]" />
+                <FileText className="w-4 h-4 text-[#D2FF00]" />
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#F2F4F8] block">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#FFFFFF] block">
                     Resume · {resumeData.header.name}
                   </span>
-                  <span className="text-[10px] font-mono text-[#5A6270]">
+                  <span className="text-[10px] font-mono text-[#A0A0A0]">
                     Updated {resumeData.lastUpdated}
                   </span>
                 </div>
@@ -134,12 +134,12 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handleCopyText}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.1] text-[11px] font-mono text-[#D1D5DB] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] border border-white/[0.12] hover:border-[#D2FF00] text-[11px] font-mono text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   {copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <Check className="w-3.5 h-3.5 text-[#D2FF00]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-3.5 h-3.5 text-[#A0A0A0]" />
                   )}
                   <span>{copied ? 'Copied' : 'Copy Text'}</span>
                 </button>
@@ -147,25 +147,25 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <a
                   href={resumeData.files.atsPdf}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.1] text-[11px] font-mono text-[#D1D5DB] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] border border-white/[0.12] hover:border-[#D2FF00] text-[11px] font-mono text-[#FFFFFF] transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#637CFF]" />
+                  <Download className="w-3.5 h-3.5 text-[#D2FF00]" />
                   <span>ATS PDF</span>
                 </a>
 
                 <a
                   href={resumeData.files.atsDocx}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.1] text-[11px] font-mono text-[#D1D5DB] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] border border-white/[0.12] hover:border-[#D2FF00] text-[11px] font-mono text-[#FFFFFF] transition-colors"
                 >
-                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#637CFF]" />
+                  <FileSpreadsheet className="w-3.5 h-3.5 text-[#D2FF00]" />
                   <span>ATS DOCX</span>
                 </a>
 
                 <a
                   href={resumeData.files.visualPdf}
                   download
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#637CFF] hover:bg-[#7D93FF] text-[#08090B] text-[11px] font-mono font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#D2FF00] hover:bg-[#E0FF4D] text-[#080808] text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Visual PDF</span>
@@ -174,10 +174,10 @@ export default function ResumeModal({ isOpen, onClose }) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#101216] hover:bg-[#15181E] border border-white/[0.1] text-[11px] font-mono text-[#D1D5DB] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111111] hover:bg-[#1A1A1A] border border-white/[0.12] hover:border-[#D2FF00] text-[11px] font-mono text-[#FFFFFF] transition-colors cursor-pointer"
                   title="Print resume"
                 >
-                  <Printer className="w-3.5 h-3.5" />
+                  <Printer className="w-3.5 h-3.5 text-[#A0A0A0]" />
                   <span>Print</span>
                 </button>
 
@@ -185,7 +185,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume modal"
-                  className="p-1.5 bg-[#101216] border border-white/[0.1] hover:border-[#637CFF] text-[#9DA5B4] hover:text-white transition-colors cursor-pointer"
+                  className="p-1.5 bg-[#111111] border border-white/[0.12] hover:border-[#D2FF00] text-[#A0A0A0] hover:text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -193,7 +193,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             </div>
 
             {/* Format Switcher Sub-bar */}
-            <div className="resume-modal-toolbar px-5 py-2.5 bg-[#0E1015] border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+            <div className="resume-modal-toolbar px-5 py-2.5 bg-[#111111] border-b border-white/[0.1] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5">
                 {[
                   { id: 'visual', label: 'Visual PDF' },
@@ -206,8 +206,8 @@ export default function ResumeModal({ isOpen, onClose }) {
                     onClick={() => setViewMode(tab.id)}
                     className={`px-3 py-1 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                       viewMode === tab.id
-                        ? 'bg-[#637CFF] text-[#08090B] font-semibold'
-                        : 'bg-[#101216] text-[#9DA5B4] hover:text-[#F2F4F8] border border-white/[0.08]'
+                        ? 'bg-[#D2FF00] text-[#080808] font-bold'
+                        : 'bg-[#080808] text-[#A0A0A0] hover:text-[#FFFFFF] border border-white/[0.1]'
                     }`}
                   >
                     {tab.label}
@@ -220,7 +220,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   href={activePdfUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#9DA5B4] hover:text-[#637CFF] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#A0A0A0] hover:text-[#D2FF00] transition-colors"
                 >
                   <span>Open in New Tab</span>
                   <ExternalLink className="w-3.5 h-3.5" />

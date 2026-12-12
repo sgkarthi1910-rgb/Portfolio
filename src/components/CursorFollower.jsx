@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export default function CursorFollower() {
   const [visible, setVisible] = useState(false);
   const [cursorLabel, setCursorLabel] = useState('');
+  const [isInteractive, setIsInteractive] = useState(false);
+  const visibleRef = useRef(false);
+  const labelRef = useRef('');
+  const interactiveRef = useRef(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -19,26 +23,50 @@ export default function CursorFollower() {
     const handleMove = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!visible) setVisible(true);
-
-      const target = e.target?.closest?.('[data-cursor]');
-      if (target) {
-        setCursorLabel(target.getAttribute('data-cursor') || '');
-      } else {
-        setCursorLabel('');
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
       }
     };
 
-    const handleLeave = () => setVisible(false);
+    const handleOver = (e) => {
+      const labeled = e.target?.closest?.('[data-cursor]');
+      const nextLabel = labeled ? labeled.getAttribute('data-cursor') || '' : '';
+      if (nextLabel !== labelRef.current) {
+        labelRef.current = nextLabel;
+        setCursorLabel(nextLabel);
+      }
+
+      const clickable = Boolean(e.target?.closest?.('a, button, [role="button"], [data-cursor]'));
+      if (clickable !== interactiveRef.current) {
+        interactiveRef.current = clickable;
+        setIsInteractive(clickable);
+      }
+    };
+
+    const handleLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+      if (labelRef.current !== '') {
+        labelRef.current = '';
+        setCursorLabel('');
+      }
+      if (interactiveRef.current) {
+        interactiveRef.current = false;
+        setIsInteractive(false);
+      }
+    };
 
     window.addEventListener('mousemove', handleMove, { passive: true });
+    document.addEventListener('mouseover', handleOver, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMove);
+      document.removeEventListener('mouseover', handleOver);
       document.removeEventListener('mouseleave', handleLeave);
     };
-  }, [mouseX, mouseY, visible]);
+  }, [mouseX, mouseY]);
 
   if (!visible) return null;
 
@@ -56,10 +84,12 @@ export default function CursorFollower() {
       className="pointer-events-none fixed top-0 left-0 z-[90]"
     >
       <div
-        className={`flex items-center justify-center rounded-full transition-all duration-200 ${
+        className={`flex items-center justify-center rounded-full transition-[transform,opacity,background-color,border-color] duration-200 ${
           hasLabel
-            ? 'px-3.5 py-1.5 bg-[#637CFF] text-[#08090B] font-mono text-[10px] font-semibold tracking-widest uppercase shadow-lg shadow-[#637CFF]/20'
-            : 'w-6 h-6 border border-[#637CFF]/50 bg-transparent'
+            ? 'px-3.5 py-1.5 bg-[#D2FF00] text-[#0C0C0D] font-mono text-[10px] font-semibold tracking-widest uppercase shadow-lg shadow-[#D2FF00]/20 scale-100'
+            : isInteractive
+            ? 'w-6 h-6 border border-[#D2FF00] bg-[#D2FF00]/15 scale-150'
+            : 'w-6 h-6 border border-[#D2FF00]/75 bg-transparent scale-100'
         }`}
       >
         {hasLabel ? cursorLabel : null}
